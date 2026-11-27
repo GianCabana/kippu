@@ -1,4 +1,4 @@
-/* Ventana del detalle del producto (decisión 34). Agregar lo sigue haciendo el formulario HTMX de carta.js. */
+/* Ventana del detalle del producto. Agregar lo sigue haciendo el formulario HTMX de carta.js. */
 (() => {
     'use strict';
     const DURACION = 300;

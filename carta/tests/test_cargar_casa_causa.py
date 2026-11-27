@@ -1,4 +1,4 @@
-"""Comando de siembra cargar_casa_causa (decisión 15): idempotente, con imágenes de semilla."""
+"""Comando de siembra cargar_casa_causa: idempotente, con imágenes de semilla."""
 import io
 import os
 import shutil

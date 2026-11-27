@@ -1,4 +1,4 @@
-"""Vistas del pago presencial en caja (D-07): crear y cancelar desde el teléfono, cobrar y cancelar en caja."""
+"""Vistas del pago presencial en caja: crear y cancelar desde el teléfono, cobrar y cancelar en caja."""
 from django.contrib import messages
 from django.utils.translation import gettext
 from django.contrib.admin.views.decorators import staff_member_required

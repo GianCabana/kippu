@@ -56,7 +56,7 @@ class RecuperacionDemoTests(TestCase):
         self.assertFalse(Pago.objects.exists())
 
     def test_autorizado_sin_retorno_no_va_a_cocina(self):
-        # Regla 3: sin commit propio, un AUTHORIZED de status() no basta.
+        # Sin commit propio, un AUTHORIZED de status() no basta.
         i=self.crear()
         self.sdk.status.return_value=self.respuesta(i)
         resultado=resolver_intento(i.pk)

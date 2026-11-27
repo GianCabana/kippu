@@ -1,4 +1,4 @@
-"""Pago presencial en caja (D-07): el pedido espera en por_cobrar y entra a cocina solo cuando el
+"""Pago presencial en caja: el pedido espera en por_cobrar y entra a cocina solo cuando el
 personal cobra. Mismo orden de bloqueo que Webpay: Mesa -> Cuenta -> Pedido."""
 from datetime import timedelta
 

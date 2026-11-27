@@ -75,7 +75,7 @@
   --semaforo-verde: #6f8f5a;
   --semaforo-ambar: #c9a24a;
   --semaforo-rojo: #a83a22;
-  /* Fondo y texto de la pastilla de minutos: del mockup; el texto ámbar, oscurecido para AA (5:1). */
+  /* Fondo y texto de la pastilla de minutos; el texto ámbar, oscurecido para AA (5:1). */
   --semaforo-verde-fondo: #e8efe2;
   --semaforo-verde-texto: #4d6b39;
   --semaforo-ambar-fondo: #f6eeda;
@@ -91,7 +91,7 @@
   --radio: 12px;
   --radio-tarjeta: 14px;
 
-  /* Ventana del detalle del producto (decisión 34, mockup v2). */
+  /* Ventana del detalle del producto. */
   --radio-ventana: 28px;
   --margen-ventana: 10px;
   --radio-foto: 20px; /* 28 − 8 de relleno: esquinas concéntricas */

@@ -1,4 +1,4 @@
-"""Fila 55: el nombre opcional del pedido sale en el comprobante de Webpay y en el aviso de pago en caja."""
+"""El nombre opcional del pedido sale en el comprobante de Webpay y en el aviso de pago en caja."""
 from django.test import TestCase
 from django.urls import reverse
 

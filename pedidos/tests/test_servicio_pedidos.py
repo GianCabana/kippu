@@ -1,4 +1,4 @@
-"""Cerrar y abrir el servicio de pedidos por QR (decisión 42)."""
+"""Cerrar y abrir el servicio de pedidos por QR."""
 from datetime import timedelta
 
 from django.test import Client, TestCase
