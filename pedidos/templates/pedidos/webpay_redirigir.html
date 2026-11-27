@@ -14,7 +14,7 @@
     <p class="wp-nota">{% translate "Te estamos llevando al formulario de pago." %}</p>
 </div>
 <form id="transbank" method="post" action="{{ intento.url_webpay }}"><input type="hidden" name="token_ws" value="{{ intento.token }}"><noscript><button class="boton boton--bloque" type="submit">{% translate "Abrir formulario de Webpay" %}</button></noscript></form>
-<p class="wp-nota">{% translate "Si cancelaste, cerraste el formulario o Webpay muestra un error, vuelve al resultado para reintentar." %}</p>
+<p class="wp-nota">{% translate "Si anulaste, cerraste el formulario o Webpay muestra un error, vuelve al resultado para reintentar." %}</p>
 <a class="boton boton--bloque boton--fantasma" href="{{ resultado_url }}">{% translate "Volver al resultado del pago" %}</a>
 {% endblock %}
 
