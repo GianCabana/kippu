@@ -34,7 +34,7 @@
     <div class="tk__corte"></div>
     <div class="tk__total"><span>{% if pedido.pago %}{% translate "Total pagado" %}{% else %}{% translate "Total" %}{% endif %}</span><span class="cifra">${{ pedido.total_con_propina|floatformat:"0g" }}</span></div>
     <p class="tk__nota-iva">{% translate "Precios con IVA incluido; la propina no está afecta a IVA." %}</p>
-    {% if pedido.pago %}<p class="tk__pie">{% if pedido.pago.metodo == 'webpay' %}WEBPAY{% else %}{% translate "PAGADO EN CAJA" %} · {% if pedido.pago.metodo == 'efectivo' %}{% translate "EFECTIVO" %}{% elif pedido.pago.metodo == 'debito' %}{% translate "DÉBITO" %}{% elif pedido.pago.metodo == 'credito' %}{% translate "CRÉDITO" %}{% else %}{{ pedido.pago.get_metodo_display|upper }}{% endif %}{% endif %} · {{ pedido.pago.creado|date:"H:i" }}</p>{% endif %}
+    {% if pedido.pago %}<p class="tk__pie">{% if pedido.pago.metodo == 'webpay' %}WEBPAY{% else %}{% translate "PAGADO EN CAJA" %} · {% if pedido.pago.metodo == 'efectivo' %}{% translate "EFECTIVO" %}{% elif pedido.pago.metodo == 'debito' %}{% translate "DÉBITO" %}{% elif pedido.pago.metodo == 'credito' %}{% translate "CRÉDITO" %}{% else %}{{ pedido.pago.get_metodo_display|upper }}{% endif %}{% endif %} · {{ pedido.pago.creado|date:"H:i" }}<br>{% translate "Comprobante de pago. No válido como boleta." %}</p>{% endif %}
     {% if pedido.estado == 'sin_pagar' %}
     <p class="tk__pie">{% translate "Este pedido aún no pasó a cocina. Revisa el pago antes de reintentar." %}</p>
     {% if pedido.resultado_url %}<a class="boton" href="{{ pedido.resultado_url }}">{% translate "Revisar el pago" %}</a>{% endif %}

@@ -55,6 +55,13 @@ class IvaEnComprobanteWebpayTests(TestCase):
         self.assertIn("$1.118", html)
         self.assertIn("la propina no está afecta a IVA", html)
 
+    def test_aclara_que_no_es_boleta_ni_cobro_real(self):
+        html = self.comprobante("0")
+
+        self.assertIn("Comprobante de pago. No válido como boleta.", html)
+        self.assertIn("Pago de prueba: no es un cobro real.", html)
+        self.assertNotIn("No es una boleta tributaria", html)
+
 
 class IvaEnMisPedidosTests(PagoPresencialBase):
     def test_pago_en_caja_muestra_el_iva(self):
@@ -67,3 +74,18 @@ class IvaEnMisPedidosTests(PagoPresencialBase):
         self.assertIn("$5.882", html)
         self.assertIn("$1.118", html)
         self.assertEqual(Pedido.objects.get(pk=pedido.pk).estado, Pedido.Estado.PENDIENTE)
+
+    def test_pago_en_caja_aclara_que_no_es_boleta(self):
+        pedido = self.pedido(propina="0")
+        self.cobrar(pedido)
+
+        html = self.client.get(reverse("pedidos:mis_pedidos", args=[self.mesa.codigo])).content.decode()
+
+        self.assertIn("Comprobante de pago. No válido como boleta.", html)
+
+    def test_sin_pago_no_muestra_la_leyenda(self):
+        self.pedido(propina="0")
+
+        html = self.client.get(reverse("pedidos:mis_pedidos", args=[self.mesa.codigo])).content.decode()
+
+        self.assertNotIn("No válido como boleta", html)

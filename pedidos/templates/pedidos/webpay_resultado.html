@@ -52,7 +52,7 @@
         {% if intento.pedido.mayoria_edad_confirmada %}<div><dt>{% translate "Control de edad" %}</dt><dd>{% translate "Confirmación +18 registrada" %}</dd></div>{% endif %}
     </dl>
     {% if intento.observacion %}<p class="mensaje mensaje--warning">{{ intento.observacion }}</p>{% endif %}
-    <p class="tk__pie">{% translate "COMPROBANTE DE DEMOSTRACIÓN · AMBIENTE DE INTEGRACIÓN" %}<br>{% translate "Precios con IVA incluido; la propina no está afecta a IVA." %}<br>{% translate "No es una boleta tributaria ni acredita un cobro real." %}</p>
+    <p class="tk__pie">{% translate "COMPROBANTE DE DEMOSTRACIÓN · AMBIENTE DE INTEGRACIÓN" %}<br>{% translate "Comprobante de pago. No válido como boleta." %}<br>{% translate "Precios con IVA incluido; la propina no está afecta a IVA." %}<br>{% translate "Pago de prueba: no es un cobro real." %}</p>
 </article>
 <div class="tk-perforado" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wp-acciones"><button class="boton boton--bloque tk-boton" id="imprimir" type="button">{% translate "Imprimir / Guardar como PDF" %}</button></div>

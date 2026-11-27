@@ -377,8 +377,11 @@ msgstr "No order is marked as paid without Transbank's confirmation. If in doubt
 msgid "No encontramos productos con esos filtros."
 msgstr "We found no products with those filters."
 
-msgid "No es una boleta tributaria ni acredita un cobro real."
-msgstr "This is not a tax receipt and does not prove a real charge."
+msgid "Comprobante de pago. No válido como boleta."
+msgstr "Payment receipt. Not valid as a tax receipt."
+
+msgid "Pago de prueba: no es un cobro real."
+msgstr "Test payment: not a real charge."
 
 msgid "No hay opciones disponibles."
 msgstr "No options available."
