@@ -428,7 +428,7 @@ def resolver_intento(intento_id, confirmar=False, cancelar=False):
                     and not intento.codigo_autorizacion):
                 intento.estado = IntentoWebpay.Estado.ANULADO
                 intento.url_webpay = ''
-                intento.observacion = ('Intento cancelado sin autorización en la consulta. '
+                intento.observacion = ('Intento anulado sin autorización en la consulta. '
                     'Tu carrito se conserva. Puedes reintentar con un pago nuevo.')
             elif (cliente.options.integration_type == IntegrationType.TEST
                     and antiguedad >= timedelta(minutes=20)
@@ -446,7 +446,7 @@ def resolver_intento(intento_id, confirmar=False, cancelar=False):
                         'En integración, verifica nuevamente al cumplirse 20 minutos desde su creación. '
                         'En producción se requiere revisión del proveedor.')
                 else:
-                    intento.observacion = 'El pago no está completado. Puedes cancelar o reintentar el pago.'
+                    intento.observacion = 'El pago no está completado. Puedes anularlo o reintentar el pago.'
         elif status == 'FAILED':
             intento.estado = IntentoWebpay.Estado.RECHAZADO
             intento.observacion = 'Pago rechazado. Tu carrito se conserva y el pedido no pasó a cocina.'
@@ -475,7 +475,7 @@ def reintentar_pago(intento_id, usuario, return_url):
         if siguiente:
             return siguiente, False
         if not anterior.pedido_id:
-            raise ErrorPago(gettext('Este intento es de una cuenta antigua. Cancélalo y vuelve a tu carrito para crear un pedido nuevo.'))
+            raise ErrorPago(gettext('Este intento es de una cuenta antigua. Anúlalo y vuelve a tu carrito para crear un pedido nuevo.'))
         pagado = Pago.objects.filter(pedido_id=anterior.pedido_id).first()
         if pagado:
             if pagado.intento_webpay_id:

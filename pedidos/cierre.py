@@ -24,7 +24,7 @@ def revisar_cierre(cuenta):
     elif cuenta.intentos_webpay.filter(estado__in=ESTADOS_ACTIVOS).exists():
         motivo = 'Hay un pago en curso o por verificar.'
     elif any(p.estado == Pedido.Estado.POR_COBRAR for p in pedidos):
-        motivo = 'Hay un pedido por pagar en caja: cóbralo o cancélalo antes de cerrar.'
+        motivo = 'Hay un pedido por pagar en caja: cóbralo o anúlalo antes de cerrar.'
     elif cuenta.intentos_webpay.filter(estado=IntentoWebpay.Estado.AUTORIZADO, pago_confirmado__isnull=True).exists():
         motivo = 'Hay una autorización sin pago registrado. Requiere revisión.'
     elif any(p.pedido_id is None for p in pagos):

@@ -102,10 +102,10 @@ msgstr "CREDIT"
 msgid "Cambió la disponibilidad o el precio de una opción o producto. Vuelve a la carta y modifica el carrito antes de pagar."
 msgstr "The availability or price of an option or product changed. Go back to the menu and update your cart before paying."
 
-msgid "Cancelar este intento"
+msgid "Anular este intento"
 msgstr "Cancel this attempt"
 
-msgid "Cancelar y volver"
+msgid "Anular y volver"
 msgstr "Cancel and go back"
 
 #, python-format
@@ -246,7 +246,7 @@ msgstr "This bill has a payment from the previous flow. Ask the staff."
 msgid "Estado"
 msgstr "Status"
 
-msgid "Este intento es de una cuenta antigua. Cancélalo y vuelve a tu carrito para crear un pedido nuevo."
+msgid "Este intento es de una cuenta antigua. Anúlalo y vuelve a tu carrito para crear un pedido nuevo."
 msgstr "This attempt belongs to an old bill. Cancel it and go back to your cart to create a new order."
 
 msgid "Este pedido aún no pasó a cocina. Revisa el pago antes de reintentar."
@@ -536,7 +536,7 @@ msgstr "Choose a valid tip option."
 msgid "Serás redirigido a Webpay"
 msgstr "You will be redirected to Webpay"
 
-msgid "Si cancelaste, cerraste el formulario o Webpay muestra un error, vuelve al resultado para reintentar."
+msgid "Si anulaste, cerraste el formulario o Webpay muestra un error, vuelve al resultado para reintentar."
 msgstr "If you cancelled, closed the form or Webpay shows an error, go back to the result to try again."
 
 msgid "Si la cámara no lo reconoce, pídele ayuda al personal."
@@ -704,7 +704,7 @@ msgstr "Back to the menu"
 msgid "Volver al resultado del pago"
 msgstr "Back to the payment result"
 
-msgid "Ya tienes un pedido por pagar en caja. Págalo o cancélalo antes de pedir otro."
+msgid "Ya tienes un pedido por pagar en caja. Págalo o anúlalo antes de pedir otro."
 msgstr "You already have an order to pay at the cashier. Pay or cancel it before ordering another."
 
 msgid "hay muchos pedidos en cocina"

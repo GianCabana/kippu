@@ -69,7 +69,7 @@
                 <p>¿Abrir los pedidos por QR de {{ local.nombre }}? Los clientes podrán volver a pedir y pagar.</p>
                 {% endif %}
                 <div class="acciones">
-                    <button class="boton boton--fantasma" type="button" x-ref="volverConfirmar" @click="confirmando = false; $nextTick(() => $refs.mostrar.focus())">Cancelar</button>
+                    <button class="boton boton--fantasma" type="button" x-ref="volverConfirmar" @click="confirmando = false; $nextTick(() => $refs.mostrar.focus())">Volver</button>
                     <button class="boton" type="submit">{% if local.recibe_pedidos %}Sí, cerrar{% else %}Sí, abrir{% endif %}</button>
                 </div>
             </form>
@@ -97,7 +97,7 @@
                 {% csrf_token %}
                 <p>¿Cerrar la Mesa {{ cuenta.mesa.numero }}? Queda lista para una nueva visita y no se puede deshacer.</p>
                 <div class="acciones">
-                    <button class="boton boton--fantasma" type="button" x-ref="volverConfirmar" @click="confirmando = false; $nextTick(() => $refs.mostrar.focus())">Cancelar</button>
+                    <button class="boton boton--fantasma" type="button" x-ref="volverConfirmar" @click="confirmando = false; $nextTick(() => $refs.mostrar.focus())">Volver</button>
                     <button class="boton" type="submit">Sí, cerrar</button>
                 </div>
             </form>

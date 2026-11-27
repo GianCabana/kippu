@@ -40,7 +40,7 @@ def crear_por_cobrar(request, codigo):
         mesa = Mesa.objects.select_for_update().get(codigo=codigo, activa=True, local__activo=True)
         vencer_por_cobrar(mesa)
         if Pedido.objects.filter(cliente_clave=cliente_clave(request), estado=Pedido.Estado.POR_COBRAR).exists():
-            raise YaPorCobrar(gettext('Ya tienes un pedido por pagar en caja. Págalo o cancélalo antes de pedir otro.'))
+            raise YaPorCobrar(gettext('Ya tienes un pedido por pagar en caja. Págalo o anúlalo antes de pedir otro.'))
         if intento_activo(request, mesa):
             raise ErrorPago(gettext('Tienes un pago con Webpay en curso. Resuélvelo antes de pagar en caja.'))
         carrito = Carrito(request, mesa)
@@ -78,7 +78,7 @@ def cobrar_por_cobrar(pedido_id, metodo, usuario):
         if pedido.estado == Pedido.Estado.POR_COBRAR and _vencido(pedido):
             pedido.estado = Pedido.Estado.CANCELADO
             pedido.save(update_fields=['estado'])
-            error = f'El pedido #{pedido.pk} venció sin cobrar (30 minutos) y se canceló.'
+            error = f'El pedido #{pedido.pk} venció sin cobrar (30 minutos) y se anuló.'
         elif pedido.estado != Pedido.Estado.POR_COBRAR:
             error = f'El pedido #{pedido.pk} ya no está por cobrar ({pedido.get_estado_display().lower()}).'
         elif cuenta.estado != cuenta.Estado.ABIERTA:

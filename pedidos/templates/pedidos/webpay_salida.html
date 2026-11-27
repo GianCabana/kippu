@@ -29,7 +29,7 @@
 
 <form id="salida" method="post" action="{% url 'pedidos:webpay_abrir' intento_id=intento.pk %}">{% csrf_token %}<input type="hidden" name="firma" value="{{ firma }}"><button class="boton boton--bloque" type="submit">{% translate "Pagar" %} <span class="cifra" data-pesos="{{ intento.monto|floatformat:'2u' }}">${{ intento.monto|floatformat:"0g" }}</span></button></form>
 <p class="wp-hint">{% translate "Serás redirigido a Webpay" %}</p>
-<form method="post" action="{% url 'pedidos:webpay_cancelar' intento_id=intento.pk %}">{% csrf_token %}<input type="hidden" name="firma" value="{{ firma }}"><button class="boton boton--bloque boton--fantasma" type="submit">{% translate "Cancelar y volver" %}</button></form>
+<form method="post" action="{% url 'pedidos:webpay_cancelar' intento_id=intento.pk %}">{% csrf_token %}<input type="hidden" name="firma" value="{{ firma }}"><button class="boton boton--bloque boton--fantasma" type="submit">{% translate "Anular y volver" %}</button></form>
 <p class="wp-enlace"><a href="{{ resultado_url }}">{% translate "Consultar el estado de este intento" %}</a></p>
 <p class="wp-demo">{% translate "Demostración académica. Utiliza tarjetas de prueba del ambiente de integración." %}</p>
 {% endblock %}
