@@ -1,4 +1,4 @@
-"""Nombre opcional del pedido (decisión 39): carrito, sesión, cocina, entregas y Mis pedidos."""
+"""Nombre opcional del pedido: carrito, sesión, cocina, entregas y Mis pedidos."""
 
 from django.test import Client, TestCase
 from django.urls import reverse

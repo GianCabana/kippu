@@ -1,4 +1,4 @@
-"""Fila 21: el reloj de cocina y de entregas cuenta desde el pago, no desde que se creó el pedido."""
+"""El reloj de cocina y de entregas cuenta desde el pago, no desde que se creó el pedido."""
 from datetime import timedelta
 
 from django.urls import reverse

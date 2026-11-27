@@ -1,6 +1,6 @@
 """IVA incluido en los precios de la carta (Chile, 19 %).
 
-Kippu no emite boleta (D-04): el comprobante solo desglosa el IVA que ya trae el precio (decisión 56).
+Kippu no emite boleta: el comprobante solo desglosa el IVA que ya trae el precio.
 La propina es voluntaria y no está afecta a IVA, por eso el desglose se hace solo sobre el consumo.
 """
 from decimal import ROUND_HALF_UP, Decimal

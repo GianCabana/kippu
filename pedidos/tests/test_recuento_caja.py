@@ -1,4 +1,4 @@
-"""Recuento de caja (fila 69): lo cobrado en un día, por local y por método, y quién cobró."""
+"""Recuento de caja: lo cobrado en un día, por local y por método, y quién cobró."""
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 

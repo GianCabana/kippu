@@ -1,4 +1,4 @@
-"""Caja con HTMX (fila 28): se actualizan solo las listas y nunca a mitad de una confirmación."""
+"""Caja con HTMX: se actualizan solo las listas y nunca a mitad de una confirmación."""
 from urllib.parse import quote
 
 from django.contrib.auth import get_user_model

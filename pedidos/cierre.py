@@ -8,7 +8,7 @@ from .models import Cuenta, Pedido, Pago, IntentoWebpay
 from .pagos import ESTADOS_ACTIVOS, ErrorPago, _bloquear_cuenta, detalle_pedido
 from .presencial import vencer_por_cobrar
 
-# D-09.3: una cuenta sin nada pendiente se cierra sola tras este tiempo sin actividad.
+# Una cuenta sin nada pendiente se cierra sola tras este tiempo sin actividad.
 INACTIVIDAD_PARA_CIERRE = timedelta(hours=1)
 
 

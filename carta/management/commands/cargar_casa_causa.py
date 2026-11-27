@@ -1,10 +1,10 @@
-"""Siembra de datos para recorrer Kippu (decisión 15).
+"""Siembra de datos para recorrer Kippu con La Casa Causa.
 
-Fuente: cuaderno de obra §5-ter (La Casa Causa). Supuestos acordados con Sebastián:
-- Grupos sin nombre en el cuaderno se llaman "Tamaño".
+Supuestos:
+- Los grupos de opciones sin nombre se llaman "Tamaño".
 - Vaso/Jarra no es obligatorio; Vaso cuesta $0.
 - Agregados permite hasta 2 selecciones.
-- "Local de prueba 2" no está en el cuaderno: existe solo para probar D-14 (Varios restaurantes).
+- "Local de prueba 2" no es parte de La Casa Causa: existe solo para probar varios restaurantes.
 
 Idempotente: usa get_or_create y no pisa cambios hechos en el admin. Las imágenes de semilla van en
 carta/semillas/imagenes/<slug-del-local>/<slug-del-producto>.webp (también .jpg, .jpeg o .png) y se
@@ -83,7 +83,7 @@ CARTA_CASA_CAUSA = [
     ]),
 ]
 
-# 12 textos de Cowork (13 oct) y 23 de Gian (15 nov), que también corrigió el del lomo saltado.
+# Descripciones de los productos de la carta.
 DESCRIPCIONES = {
     "Causa limeña clásica": "Masa fría de papa amarilla sazonada con ají amarillo y limón, rellena de pollo con mayonesa y palta. Con huevo duro y aceituna de botija.",
     "Papa a la huancaína": "Rodajas de papa sancochada bañadas en crema de ají amarillo y queso fresco, sobre hojas de lechuga. Con huevo duro y aceitunas de botija.",

@@ -1,4 +1,4 @@
-"""El local del panel sale siempre del usuario autenticado, nunca de la URL (regla 5, D-14)."""
+"""El local del panel sale siempre del usuario autenticado, nunca de la URL."""
 from functools import wraps
 
 from django.shortcuts import render

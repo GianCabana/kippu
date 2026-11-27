@@ -1,4 +1,4 @@
-"""D-14 (Varios restaurantes) en el panel: cada persona del personal ve y toca solo su local (regla 5)."""
+"""Varios restaurantes en el panel: cada persona del personal ve y toca solo su local."""
 from decimal import Decimal
 
 from django.contrib.auth import get_user_model

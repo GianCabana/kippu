@@ -30,7 +30,7 @@ class ErrorPago(ValueError):
 
 
 def exigir_pedidos_abiertos(mesa):
-    """D-42: con el servicio cerrado no se agrega ni se empieza un pago; lo ya iniciado sigue."""
+    """Con el servicio cerrado no se agrega ni se empieza un pago; lo ya iniciado sigue."""
     if not mesa.local.recibe_pedidos:
         raise ErrorPago(PEDIDOS_CERRADOS)
 
@@ -193,7 +193,7 @@ def crear_intento_cliente(request, codigo, return_url):
 
 
 def preparar_pedido(request, mesa, carrito, clave, pedido):
-    """Validaciones comunes a Webpay y al pago en caja (D-07). Requiere la mesa bloqueada."""
+    """Validaciones comunes a Webpay y al pago en caja. Requiere la mesa bloqueada."""
     # Un borrador descartado al cerrar no debe impedir empezar una visita nueva.
     if (pedido and pedido.estado == Pedido.Estado.CANCELADO
             and pedido.cuenta.estado == Cuenta.Estado.CERRADA):

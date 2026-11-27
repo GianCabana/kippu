@@ -154,7 +154,7 @@ class CartaConDisenoKippuTests(TestCase):
         html = self.client.get(reverse("carta:por_mesa", args=[self.mesa.codigo])).content.decode()
         panel = re.search(rf'<dialog class="detalle[^"]*"[^>]*id="detalle-{chicha.pk}"[^>]*>(.*?)</dialog>', html, re.DOTALL)
 
-        self.assertIsNotNone(panel, "las opciones deben ir dentro de la ventana del detalle (decisión 34)")
+        self.assertIsNotNone(panel, "las opciones deben ir dentro de la ventana del detalle")
         self.assertIn('name="opcion_grupo_', panel.group(1))
         self.assertIn(f'id="agregar-{chicha.pk}"', panel.group(1))
         self.assertIn(f'<form class="producto__accion" id="form-producto-{self.producto.pk}"', html)

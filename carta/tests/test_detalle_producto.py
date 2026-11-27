@@ -1,4 +1,4 @@
-"""Detalle del producto en la carta: miniatura y ventana con foto y descripción (decisión 34)."""
+"""Detalle del producto en la carta: miniatura y ventana con foto y descripción."""
 import re
 
 from django.test import TestCase
