@@ -16,12 +16,16 @@ Uso: python manage.py cargar_casa_causa
 from decimal import Decimal
 from pathlib import Path
 
+from django.conf import settings
 from django.core.files import File
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils.text import slugify
 
-from carta.models import Categoria, DiaDestacado, GrupoOpcion, OpcionProducto, Producto
+from carta.models import (
+    Categoria, CategoriaTraduccion, DiaDestacado, GrupoOpcion, GrupoOpcionTraduccion,
+    OpcionProducto, OpcionProductoTraduccion, Producto, ProductoTraduccion,
+)
 from mesas.models import Local, Mesa
 
 DIRECTORIO_SEMILLAS = Path(__file__).resolve().parents[2] / "semillas" / "imagenes"
@@ -122,7 +126,7 @@ DESCRIPCIONES = {
     "Agua mineral": "Agua mineral en botella individual, servida helada.",
 }
 
-# Inglés de la carta (fase 3). Se cargan solo en campos vacíos: no pisan lo que se edite en el admin.
+# Inglés de la carta (fase 3). Se cargan solo en textos vacíos: no pisan lo que se edite en el admin.
 CATEGORIAS_EN = {
     "Piqueos": "Small bites",
     "Entradas y ceviches": "Starters and ceviches",
@@ -180,6 +184,12 @@ PRODUCTOS_EN = {
     "Limonada de hierbabuena": ("Mint lemonade", "Freshly squeezed lime lemonade blended with fresh mint leaves, sweetened and served very cold with ice and a slice of lime. Non-alcoholic."),
     "Inca Kola": ("Inca Kola", "Yellow Peruvian soda with a sweet flavor, served cold."),
     "Agua mineral": ("Mineral water", "Mineral water in an individual bottle, served cold."),
+}
+
+# Un diccionario por idioma (código de LANGUAGES): categorías, productos (nombre, descripción),
+# grupos y opciones, con el nombre en español como llave.
+TRADUCCIONES = {
+    "en": (CATEGORIAS_EN, PRODUCTOS_EN, GRUPOS_EN, OPCIONES_EN),
 }
 
 # Destacado del día de La Casa Causa (fase 3): día de la semana (lunes = 0) → productos.
@@ -246,25 +256,36 @@ def sembrar_local(nombre, slug, cantidad_mesas, carta):
     return local
 
 
-def _completar(objeto, valores):
-    """Llena solo los campos vacíos: lo escrito en el admin se respeta."""
-    vacios = [campo for campo, valor in valores.items() if valor and not getattr(objeto, campo)]
+def _completar_traduccion(Traduccion, fk, objeto, idioma, valores):
+    """Crea la fila del idioma si falta y llena solo sus textos vacíos: lo escrito en el admin se respeta."""
+    valores = {campo: valor for campo, valor in valores.items() if valor}
+    if not valores:
+        return
+    fila, creada = Traduccion.objects.get_or_create(**{fk: objeto}, idioma=idioma, defaults=valores)
+    if creada:
+        return
+    vacios = [campo for campo in valores if not getattr(fila, campo)]
     for campo in vacios:
-        setattr(objeto, campo, valores[campo])
+        setattr(fila, campo, valores[campo])
     if vacios:
-        objeto.save(update_fields=vacios)
+        fila.save(update_fields=vacios)
 
 
-def sembrar_ingles(local):
-    for categoria in Categoria.objects.filter(local=local):
-        _completar(categoria, {"nombre_en": CATEGORIAS_EN.get(categoria.nombre, "")})
-    for producto in Producto.objects.filter(categoria__local=local):
-        nombre_en, descripcion_en = PRODUCTOS_EN.get(producto.nombre, ("", ""))
-        _completar(producto, {"nombre_en": nombre_en, "descripcion_en": descripcion_en})
-    for grupo in GrupoOpcion.objects.filter(producto__categoria__local=local):
-        _completar(grupo, {"nombre_en": GRUPOS_EN.get(grupo.nombre, "")})
-    for opcion in OpcionProducto.objects.filter(grupo__producto__categoria__local=local):
-        _completar(opcion, {"nombre_en": OPCIONES_EN.get(opcion.nombre, "")})
+def sembrar_traducciones(local):
+    for idioma, (categorias, productos, grupos, opciones) in TRADUCCIONES.items():
+        for categoria in Categoria.objects.filter(local=local):
+            _completar_traduccion(CategoriaTraduccion, "categoria", categoria, idioma,
+                                  {"nombre": categorias.get(categoria.nombre, "")})
+        for producto in Producto.objects.filter(categoria__local=local):
+            nombre, descripcion = productos.get(producto.nombre, ("", ""))
+            _completar_traduccion(ProductoTraduccion, "producto", producto, idioma,
+                                  {"nombre": nombre, "descripcion": descripcion})
+        for grupo in GrupoOpcion.objects.filter(producto__categoria__local=local):
+            _completar_traduccion(GrupoOpcionTraduccion, "grupo", grupo, idioma,
+                                  {"nombre": grupos.get(grupo.nombre, "")})
+        for opcion in OpcionProducto.objects.filter(grupo__producto__categoria__local=local):
+            _completar_traduccion(OpcionProductoTraduccion, "opcion", opcion, idioma,
+                                  {"nombre": opciones.get(opcion.nombre, "")})
 
 
 def sembrar_destacados(local, destacados):
@@ -304,7 +325,7 @@ class Command(BaseCommand):
         with transaction.atomic():
             locales = [sembrar_local(*datos) for datos in LOCALES]
             sembrar_destacados(locales[0], DESTACADOS_CASA_CAUSA)
-            sembrar_ingles(locales[0])
+            sembrar_traducciones(locales[0])
         # Fuera de la transacción: un archivo copiado no se deshace con un rollback.
         for local in locales:
             for producto in Producto.objects.filter(categoria__local=local).select_related("categoria__local"):
@@ -322,7 +343,11 @@ class Command(BaseCommand):
                 f"{productos.exclude(imagen='').count()} con imagen, "
                 f"{productos.exclude(descripcion='').count()} con descripción, "
                 f"{DiaDestacado.objects.filter(producto__in=productos).count()} destacados del día, "
-                f"{productos.exclude(nombre_en='').count()} con nombre en inglés"
+                + ", ".join(
+                    f"{ProductoTraduccion.objects.filter(producto__in=productos, idioma=idioma).exclude(nombre='').count()}"
+                    f" con nombre en {dict(settings.LANGUAGES).get(idioma, idioma)}"
+                    for idioma in TRADUCCIONES
+                )
             )
         self.stdout.write(self.estado_local_principal())
         self.stdout.write(f"Locales en total: {Local.objects.count()}")

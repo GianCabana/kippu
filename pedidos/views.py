@@ -320,7 +320,7 @@ def mis_pedidos(request, codigo):
     vencer_por_cobrar(mesa)
     sincronizar_carrito(request, mesa)
     pedidos = _sin_anulados_viejos(
-        _pedidos_del_navegador(request, mesa).prefetch_related("detalles", "intentos_webpay"))
+        _pedidos_del_navegador(request, mesa).prefetch_related("detalles__producto__traducciones", "intentos_webpay"))
 
     from .vistas_webpay import _url_resultado
     for pedido in pedidos:

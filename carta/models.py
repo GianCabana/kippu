@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator, MaxValueValidator, MinValueValidator
 from django.db import models
@@ -31,7 +32,6 @@ class Categoria(models.Model):
         default=local_principal_pk,
     )
     nombre = models.CharField(max_length=100)
-    nombre_en = models.CharField("nombre en inglés", max_length=100, blank=True, help_text="Opcional. Si queda vacío, en inglés se muestra el texto en español.")
     activa = models.BooleanField(default=True)
 
     class Meta:
@@ -57,8 +57,6 @@ class Producto(models.Model):
     )
     nombre = models.CharField(max_length=150)
     descripcion = models.TextField("descripción", blank=True)
-    nombre_en = models.CharField("nombre en inglés", max_length=150, blank=True, help_text="Opcional. Si queda vacío, en inglés se muestra el texto en español.")
-    descripcion_en = models.TextField("descripción en inglés", blank=True, help_text="Opcional. Si queda vacío, en inglés se muestra el texto en español.")
     precio = models.DecimalField(
         max_digits=10,
         decimal_places=0,
@@ -138,7 +136,6 @@ class GrupoOpcion(models.Model):
         related_name="grupos_opciones",
     )
     nombre = models.CharField(max_length=100)
-    nombre_en = models.CharField("nombre en inglés", max_length=100, blank=True, help_text="Opcional. Si queda vacío, en inglés se muestra el texto en español.")
     requerido = models.BooleanField(default=False)
     seleccion_multiple = models.BooleanField(
         "permite varias opciones",
@@ -185,7 +182,6 @@ class OpcionProducto(models.Model):
         related_name="opciones",
     )
     nombre = models.CharField(max_length=100)
-    nombre_en = models.CharField("nombre en inglés", max_length=100, blank=True, help_text="Opcional. Si queda vacío, en inglés se muestra el texto en español.")
     precio_extra = models.DecimalField(
         max_digits=10,
         decimal_places=0,
@@ -213,3 +209,82 @@ class OpcionProducto(models.Model):
 
     def __str__(self):
         return f"{self.grupo.nombre} · {self.nombre}"
+
+
+def idiomas_de_traduccion():
+    """Los idiomas de LANGUAGES salvo el español, que es el texto original de la carta.
+
+    Es una función y no una lista fija para que sumar un idioma en settings no exija una migración.
+    """
+    return [(codigo, nombre) for codigo, nombre in settings.LANGUAGES if codigo != settings.LANGUAGE_CODE]
+
+
+class Traduccion(models.Model):
+    """Una fila por objeto e idioma. Si falta la fila (o un texto), se muestra el español."""
+
+    idioma = models.CharField(max_length=10, choices=idiomas_de_traduccion)
+
+    class Meta:
+        abstract = True
+        ordering = ["idioma"]
+
+
+class CategoriaTraduccion(Traduccion):
+    categoria = models.ForeignKey(Categoria, on_delete=models.CASCADE, related_name="traducciones")
+    nombre = models.CharField(max_length=100)
+
+    class Meta(Traduccion.Meta):
+        verbose_name = "traducción de la categoría"
+        verbose_name_plural = "traducciones de la categoría"
+        constraints = [
+            models.UniqueConstraint(fields=["categoria", "idioma"], name="carta_categoria_traduccion_unica"),
+        ]
+
+    def __str__(self):
+        return f"{self.idioma} · {self.nombre}"
+
+
+class ProductoTraduccion(Traduccion):
+    producto = models.ForeignKey(Producto, on_delete=models.CASCADE, related_name="traducciones")
+    nombre = models.CharField(max_length=150, blank=True, help_text="Si queda vacío, se muestra el nombre en español.")
+    descripcion = models.TextField("descripción", blank=True, help_text="Si queda vacía, se muestra la descripción en español.")
+
+    class Meta(Traduccion.Meta):
+        verbose_name = "traducción del producto"
+        verbose_name_plural = "traducciones del producto"
+        constraints = [
+            models.UniqueConstraint(fields=["producto", "idioma"], name="carta_producto_traduccion_unica"),
+        ]
+
+    def __str__(self):
+        return f"{self.idioma} · {self.nombre or self.producto.nombre}"
+
+
+class GrupoOpcionTraduccion(Traduccion):
+    grupo = models.ForeignKey(GrupoOpcion, on_delete=models.CASCADE, related_name="traducciones")
+    nombre = models.CharField(max_length=100)
+
+    class Meta(Traduccion.Meta):
+        verbose_name = "traducción del grupo de opciones"
+        verbose_name_plural = "traducciones del grupo de opciones"
+        constraints = [
+            models.UniqueConstraint(fields=["grupo", "idioma"], name="carta_grupo_traduccion_unica"),
+        ]
+
+    def __str__(self):
+        return f"{self.idioma} · {self.nombre}"
+
+
+class OpcionProductoTraduccion(Traduccion):
+    opcion = models.ForeignKey(OpcionProducto, on_delete=models.CASCADE, related_name="traducciones")
+    nombre = models.CharField(max_length=100)
+
+    class Meta(Traduccion.Meta):
+        verbose_name = "traducción de la opción"
+        verbose_name_plural = "traducciones de la opción"
+        constraints = [
+            models.UniqueConstraint(fields=["opcion", "idioma"], name="carta_opcion_traduccion_unica"),
+        ]
+
+    def __str__(self):
+        return f"{self.idioma} · {self.nombre}"

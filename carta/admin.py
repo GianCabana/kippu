@@ -1,6 +1,31 @@
 from django.contrib import admin
 
-from .models import Categoria, DiaDestacado, GrupoOpcion, OpcionProducto, Producto
+from .models import (
+    Categoria, CategoriaTraduccion, DiaDestacado, GrupoOpcion, GrupoOpcionTraduccion,
+    OpcionProducto, OpcionProductoTraduccion, Producto, ProductoTraduccion,
+)
+
+
+class TraduccionInline(admin.TabularInline):
+    extra = 0
+    verbose_name = "traducción"
+    verbose_name_plural = "Traducciones (si falta un idioma, se muestra el español)"
+
+
+class CategoriaTraduccionInline(TraduccionInline):
+    model = CategoriaTraduccion
+
+
+class ProductoTraduccionInline(TraduccionInline):
+    model = ProductoTraduccion
+
+
+class GrupoOpcionTraduccionInline(TraduccionInline):
+    model = GrupoOpcionTraduccion
+
+
+class OpcionProductoTraduccionInline(TraduccionInline):
+    model = OpcionProductoTraduccion
 
 
 class DiaDestacadoInline(admin.TabularInline):
@@ -15,7 +40,7 @@ class GrupoOpcionInline(admin.TabularInline):
     model = GrupoOpcion
     extra = 0
     fields = (
-        "nombre", "nombre_en", "requerido", "seleccion_multiple",
+        "nombre", "requerido", "seleccion_multiple",
         "max_selecciones", "activo", "orden",
     )
 
@@ -24,8 +49,9 @@ class GrupoOpcionInline(admin.TabularInline):
 class CategoriaAdmin(admin.ModelAdmin):
     list_display = ("nombre", "local", "activa")
     list_filter = ("local", "activa")
-    search_fields = ("nombre", "nombre_en", "local__nombre")
+    search_fields = ("nombre", "traducciones__nombre", "local__nombre")
     list_select_related = ("local",)
+    inlines = [CategoriaTraduccionInline]
 
 
 @admin.register(Producto)
@@ -38,9 +64,9 @@ class ProductoAdmin(admin.ModelAdmin):
         "categoria__local", "categoria", "disponible",
         "requiere_mayoria_edad",
     )
-    search_fields = ("nombre", "nombre_en", "descripcion", "categoria__local__nombre")
+    search_fields = ("nombre", "traducciones__nombre", "descripcion", "categoria__local__nombre")
     list_select_related = ("categoria", "categoria__local")
-    inlines = [DiaDestacadoInline, GrupoOpcionInline]
+    inlines = [ProductoTraduccionInline, DiaDestacadoInline, GrupoOpcionInline]
 
     @admin.display(description="Local", ordering="categoria__local__nombre")
     def local(self, obj):
@@ -50,7 +76,7 @@ class ProductoAdmin(admin.ModelAdmin):
 class OpcionProductoInline(admin.TabularInline):
     model = OpcionProducto
     extra = 1
-    fields = ("nombre", "nombre_en", "precio_extra", "activa", "orden")
+    fields = ("nombre", "precio_extra", "activa", "orden")
 
 
 @admin.register(GrupoOpcion)
@@ -69,7 +95,7 @@ class GrupoOpcionAdmin(admin.ModelAdmin):
     list_select_related = (
         "producto", "producto__categoria", "producto__categoria__local",
     )
-    inlines = [OpcionProductoInline]
+    inlines = [GrupoOpcionTraduccionInline, OpcionProductoInline]
 
 
 @admin.register(OpcionProducto)
@@ -84,6 +110,7 @@ class OpcionProductoAdmin(admin.ModelAdmin):
     list_select_related = (
         "grupo", "grupo__producto", "grupo__producto__categoria",
     )
+    inlines = [OpcionProductoTraduccionInline]
 
     @admin.display(description="Producto", ordering="grupo__producto__nombre")
     def producto(self, obj):

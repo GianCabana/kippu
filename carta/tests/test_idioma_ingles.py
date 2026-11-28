@@ -21,14 +21,17 @@ class PaginasEnInglesTests(TestCase):
     def setUp(self):
         self.local = Local.objects.create(nombre="Local idioma", slug="local-idioma")
         self.mesa = Mesa.objects.create(local=self.local, numero=4, activa=True)
-        fondos = Categoria.objects.create(local=self.local, nombre="Fondos", nombre_en="Main courses")
+        fondos = Categoria.objects.create(local=self.local, nombre="Fondos")
+        fondos.traducciones.create(idioma="en", nombre="Main courses")
         self.lomo = Producto.objects.create(
-            categoria=fondos, nombre="Lomo saltado", nombre_en="Stir-fried beef", precio=13900,
-            descripcion="Tiras de lomo salteadas.", descripcion_en="Strips of beef, stir-fried.",
+            categoria=fondos, nombre="Lomo saltado", precio=13900, descripcion="Tiras de lomo salteadas.",
         )
+        self.lomo.traducciones.create(idioma="en", nombre="Stir-fried beef", descripcion="Strips of beef, stir-fried.")
         self.cau = Producto.objects.create(categoria=fondos, nombre="Cau cau", precio=11200, descripcion="Guiso.")
-        grupo = GrupoOpcion.objects.create(producto=self.lomo, nombre="Acompañamiento", nombre_en="Side", requerido=True)
-        OpcionProducto.objects.create(grupo=grupo, nombre="Arroz blanco", nombre_en="White rice")
+        grupo = GrupoOpcion.objects.create(producto=self.lomo, nombre="Acompañamiento", requerido=True)
+        grupo.traducciones.create(idioma="en", nombre="Side")
+        opcion = OpcionProducto.objects.create(grupo=grupo, nombre="Arroz blanco")
+        opcion.traducciones.create(idioma="en", nombre="White rice")
 
     def carta(self, **cabeceras):
         return self.client.get(reverse("carta:por_mesa", args=[self.mesa.codigo]), **cabeceras)
