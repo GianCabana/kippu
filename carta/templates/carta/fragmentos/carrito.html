@@ -56,7 +56,7 @@
                     <div class="carrito-resumen">
                         <div class="total"><span>{% translate "Subtotal" %}</span><span class="total__valor" data-pesos="{{ total_carrito|floatformat:'0u' }}">${{ total_carrito|floatformat:"0g" }}</span></div>
                         {% if mesa.local.recibe_pedidos %}
-                        {% with e=mesa.local|espera_en_local %}{% if e.alta_demanda %}<p class="aviso-demanda" role="status"><strong>{% translate "Hay muchos pedidos en cocina." %}</strong> {% blocktranslate with minimo=e.minimo maximo=e.maximo %}Si pagas ahora, tu pedido podría tardar unos {{ minimo }}–{{ maximo }} minutos.{% endblocktranslate %}</p>{% endif %}{% endwith %}
+                        {% with e=mesa.local|espera_en_local:cantidad_carrito %}{% if e.alta_demanda %}<p class="aviso-demanda" role="status"><strong>{% translate "Hay muchos pedidos en cocina." %}</strong> {% blocktranslate with minimo=e.minimo maximo=e.maximo %}Si pagas ahora, tu pedido podría tardar unos {{ minimo }}–{{ maximo }} minutos.{% endblocktranslate %}</p>{% endif %}{% endwith %}
                         <form method="post" action="{% url 'pedidos:webpay_cliente' codigo=mesa.codigo %}" id="enviar-pedido" hx-boost="false" x-data="{ enCaja: false }" @submit="iniciarPago($event)">
                             {% csrf_token %}
                             {% if requiere_mayoria_edad %}
