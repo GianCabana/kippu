@@ -13,6 +13,7 @@ from django.utils.translation.template import templatize  # noqa: F401 (se usa e
 
 PLANTILLAS = [
     "templates/base.html",
+    "templates/fragmentos/selector_idioma.html",
     "carta/templates/carta/lista.html",
     "carta/templates/carta/fragmentos/carrito.html",
     "carta/templates/carta/fragmentos/imagen_producto.html",
@@ -33,7 +34,7 @@ CODIGO = [
     "pedidos/presencial.py",
     "pedidos/pagos.py",
 ]
-FUNCIONES = {"gettext", "gettext_lazy", "_", "ngettext", "ngettext_lazy", "pgettext"}
+FUNCIONES = {"gettext", "gettext_lazy", "gettext_noop", "_", "ngettext", "ngettext_lazy", "pgettext"}
 _LITERAL = r"""(u?'(?:[^'\\]|\\.)*'|u?"(?:[^"\\]|\\.)*")"""
 # templatize no produce Python válido (es para xgettext): se leen solo sus llamadas.
 _LLAMADA = re.compile(rf"\b(n?gettext)\(\s*{_LITERAL}(?:\s*,\s*{_LITERAL})?")

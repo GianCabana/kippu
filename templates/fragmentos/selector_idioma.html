@@ -1,0 +1,6 @@
+{% load i18n idioma %}{% get_current_language as IDIOMA %}{% idiomas_del_selector as IDIOMAS %}
+<form class="selector-idioma" method="post" action="{% url 'set_language' %}" aria-label="{% translate "Idioma" %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% for codigo, nombre in IDIOMAS %}<button class="selector-idioma__opcion" type="submit" name="language" value="{{ codigo }}" lang="{{ codigo }}" aria-label="{{ nombre }}" aria-pressed="{% if codigo == IDIOMA %}true{% else %}false{% endif %}">{{ codigo|slice:":2"|upper }}</button>{% endfor %}
+</form>

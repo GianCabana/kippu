@@ -66,6 +66,7 @@ def ajustes_https(activo):
         "SECURE_SSL_REDIRECT": True,
         "SESSION_COOKIE_SECURE": True,
         "CSRF_COOKIE_SECURE": True,
+        "LANGUAGE_COOKIE_SECURE": True,
         # Una hora para partir; se sube cuando el dominio esté estable (un HSTS largo no se deshace fácil).
         "SECURE_HSTS_SECONDS": 3600,
     }
@@ -160,12 +161,15 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'es-cl'
 
-# Fase 3: las páginas del cliente usan el idioma del teléfono (config/idioma.py); el resto, español.
+# Las páginas del cliente usan el idioma elegido en el selector o, si no eligió, el del teléfono
+# (config/idioma.py); el resto, español.
 LANGUAGES = [
     ('es-cl', 'Español'),
     ('en', 'English'),
 ]
 LOCALE_PATHS = [BASE_DIR / 'locale']
+LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
+LANGUAGE_COOKIE_SAMESITE = 'Lax'
 
 TIME_ZONE = 'America/Santiago'
 

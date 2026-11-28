@@ -1129,3 +1129,41 @@ p.tk__nombre {
     animation: none !important;
   }
 }
+
+/* Selector de idioma de las páginas del cliente. */
+.selector-idioma {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 2px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+}
+.selector-idioma__opcion {
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto-2);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+.selector-idioma__opcion:hover { color: var(--tinta); }
+.selector-idioma__opcion[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+.selector-idioma__opcion:focus-visible { outline: 2px solid var(--aji); outline-offset: 2px; }
+.carta-cabecera__acciones,
+.tk-barra__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+}
+/* Sobre el fondo oscuro del comprobante. */
+.tk-pantalla .selector-idioma { border-color: rgba(251, 247, 240, 0.3); }
+.tk-pantalla .selector-idioma__opcion { color: rgba(251, 247, 240, 0.7); }
+.tk-pantalla .selector-idioma__opcion:hover { color: var(--papel); }
+.tk-pantalla .selector-idioma__opcion[aria-pressed="true"] { background: var(--papel); color: var(--tinta); }

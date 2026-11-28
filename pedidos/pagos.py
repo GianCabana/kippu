@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 
 from django.db import transaction
 from django.utils import timezone
-from django.utils.translation import gettext, gettext_lazy
+from django.utils.translation import gettext, gettext_lazy, gettext_noop
 from carta.models import Producto
 from mesas.models import Mesa
 from .carrito import Carrito, ErrorOpciones
@@ -308,7 +308,7 @@ def _abrir_transaccion(intento, return_url):
     except Exception:
         IntentoWebpay.objects.filter(pk=intento.pk, estado__in=ESTADOS_ACTIVOS).update(
             estado=IntentoWebpay.Estado.FALLIDO,
-            observacion='No se pudo abrir Webpay. Tu carrito se conserva; puedes reintentar.',
+            observacion=gettext_noop('No se pudo abrir Webpay. Tu carrito se conserva; puedes reintentar.'),
             actualizado=timezone.now())
         intento.refresh_from_db()
         return intento, False
@@ -346,7 +346,7 @@ def resolver_intento(intento_id, confirmar=False, cancelar=False):
             intento.retorno_confirmable = True
         intento.estado = IntentoWebpay.Estado.POR_VERIFICAR
         if not intento.token:
-            intento.observacion = 'El inicio está en curso. Vuelve a consultar este mismo intento.'
+            intento.observacion = gettext_noop('El inicio está en curso. Vuelve a consultar este mismo intento.')
             intento.save()
             return intento
         try:
@@ -359,7 +359,7 @@ def resolver_intento(intento_id, confirmar=False, cancelar=False):
             if not _coincide(respuesta, intento):
                 raise ErrorPago('No coincide el monto, la orden o la sesión.')
         except Exception:
-            intento.observacion = 'No se pudo verificar el resultado. No pagues de nuevo; consulta este mismo intento.'
+            intento.observacion = gettext_noop('No se pudo verificar el resultado. No pagues de nuevo; consulta este mismo intento.')
             intento.save()
             return intento
         status, code = respuesta.get('status'), respuesta.get('response_code')
@@ -367,13 +367,13 @@ def resolver_intento(intento_id, confirmar=False, cancelar=False):
         if status == 'AUTHORIZED' and type(code) is int and code == 0:
             # Solo cuenta lo confirmado con commit tras un retorno normal; status() solo informa.
             if not intento.retorno_confirmable:
-                intento.observacion = ('Transbank informa una autorización sin la confirmación de Kippu. '
+                intento.observacion = gettext_noop('Transbank informa una autorización sin la confirmación de Kippu. '
                     'No se envió a cocina; consulta al personal.')
                 intento.save()
                 return intento
             autorizacion = str(respuesta.get('authorization_code') or '')
             if not autorizacion:
-                intento.observacion = 'Falta el código de autorización. Consulta al personal antes de reintentar.'
+                intento.observacion = gettext_noop('Falta el código de autorización. Consulta al personal antes de reintentar.')
                 intento.save()
                 return intento
             intento.codigo_autorizacion = autorizacion[:32]
@@ -386,7 +386,7 @@ def resolver_intento(intento_id, confirmar=False, cancelar=False):
                 pedido = Pedido.objects.select_for_update().get(pk=intento.pedido_id)
                 # No debe existir otro pago del pedido, aunque hubiera un intento antiguo.
                 if Pago.objects.filter(pedido=pedido).exists():
-                    intento.observacion = 'Otra autorización existe para este pedido. Revisión del personal requerida.'
+                    intento.observacion = gettext_noop('Otra autorización existe para este pedido. Revisión del personal requerida.')
                     intento.save()
                     return intento
                 Pago.objects.create(cuenta=cuenta, pedido=pedido, intento_webpay=intento,
@@ -410,12 +410,12 @@ def resolver_intento(intento_id, confirmar=False, cancelar=False):
                     pedido.save(update_fields=['estado'])
                     intento.observacion = ''
                 else:
-                    intento.observacion = 'Pago registrado, pero el pedido cambió. No se envió a cocina; consulta al personal.'
+                    intento.observacion = gettext_noop('Pago registrado, pero el pedido cambió. No se envió a cocina; consulta al personal.')
             else:
                 # Compatibilidad con retornos de intentos anteriores a esta actualización.
                 Pago.objects.create(cuenta=cuenta, intento_webpay=intento, monto=intento.monto,
                     metodo=Pago.Metodo.WEBPAY, registrado_por_id=intento.iniciado_por_id)
-                intento.observacion = 'Pago del flujo anterior registrado. El personal debe revisar esta cuenta.'
+                intento.observacion = gettext_noop('Pago del flujo anterior registrado. El personal debe revisar esta cuenta.')
             # Pagar no cierra la cuenta ni da por entregado el pedido.
         elif status == 'INITIALIZED' and not intento.retorno_confirmable:
             # Política LOCAL de recuperación de demos, nunca para producción.
@@ -428,7 +428,7 @@ def resolver_intento(intento_id, confirmar=False, cancelar=False):
                     and not intento.codigo_autorizacion):
                 intento.estado = IntentoWebpay.Estado.ANULADO
                 intento.url_webpay = ''
-                intento.observacion = ('Intento anulado sin autorización en la consulta. '
+                intento.observacion = gettext_noop('Intento anulado sin autorización en la consulta. '
                     'Tu carrito se conserva. Puedes reintentar con un pago nuevo.')
             elif (cliente.options.integration_type == IntegrationType.TEST
                     and antiguedad >= timedelta(minutes=20)
@@ -437,24 +437,24 @@ def resolver_intento(intento_id, confirmar=False, cancelar=False):
                     and not intento.codigo_autorizacion):
                 intento.estado = IntentoWebpay.Estado.FALLIDO
                 intento.url_webpay = ''
-                intento.observacion = ('Intento de prueba vencido, sin autorización en la consulta. '
+                intento.observacion = gettext_noop('Intento de prueba vencido, sin autorización en la consulta. '
                     'Vuelve a la carta para iniciar un pago nuevo o cierra la mesa desde Caja.')
             else:
                 intento.estado = IntentoWebpay.Estado.INICIADO
                 if antiguedad >= timedelta(minutes=5):
-                    intento.observacion = ('El enlace inicial ya superó 5 minutos. No lo reutilices. '
+                    intento.observacion = gettext_noop('El enlace inicial ya superó 5 minutos. No lo reutilices. '
                         'En integración, verifica nuevamente al cumplirse 20 minutos desde su creación. '
                         'En producción se requiere revisión del proveedor.')
                 else:
-                    intento.observacion = 'El pago no está completado. Puedes anularlo o reintentar el pago.'
+                    intento.observacion = gettext_noop('El pago no está completado. Puedes anularlo o reintentar el pago.')
         elif status == 'FAILED':
             intento.estado = IntentoWebpay.Estado.RECHAZADO
-            intento.observacion = 'Pago rechazado. Tu carrito se conserva y el pedido no pasó a cocina.'
+            intento.observacion = gettext_noop('Pago rechazado. Tu carrito se conserva y el pedido no pasó a cocina.')
         elif status in ('REVERSED', 'NULLIFIED'):
             intento.estado = IntentoWebpay.Estado.ANULADO
-            intento.observacion = 'Pago anulado. Tu carrito se conserva y el pedido no pasó a cocina.'
+            intento.observacion = gettext_noop('Pago anulado. Tu carrito se conserva y el pedido no pasó a cocina.')
         else:
-            intento.observacion = 'Webpay aún no confirma un resultado final. Verifica antes de reintentar.'
+            intento.observacion = gettext_noop('Webpay aún no confirma un resultado final. Verifica antes de reintentar.')
         intento.save()
         return intento
 

@@ -28,7 +28,8 @@ class PaginaSinQrTests(TestCase):
     def test_sin_mesa_no_ofrece_escribir_la_mesa(self):
         respuesta = self.client.get(reverse("carta:lista"))
 
-        self.assertNotContains(respuesta, "<input")
+        # Solo campos ocultos (los del selector de idioma): nada donde escribir.
+        self.assertNotRegex(respuesta.content.decode(), r'<input(?![^>]*type="hidden")')
 
     def test_con_mesa_sigue_mostrando_la_carta(self):
         respuesta = self.client.get(reverse("carta:por_mesa", args=[self.mesa.codigo]))

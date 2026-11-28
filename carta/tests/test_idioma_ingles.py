@@ -5,6 +5,7 @@ from django.conf import settings
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 from django.utils import translation
+from django.utils.translation import to_locale
 
 from carta.management.commands.compilar_traducciones import compilar, leer_po
 from carta.models import Categoria, GrupoOpcion, OpcionProducto, Producto
@@ -14,7 +15,6 @@ from mesas.models import Local, Mesa
 
 INGLES = {"HTTP_ACCEPT_LANGUAGE": "en-US,en;q=0.9"}
 ESPANOL = {"HTTP_ACCEPT_LANGUAGE": "es-ES,es;q=0.9"}
-PO = Path(settings.BASE_DIR) / "locale" / "en" / "LC_MESSAGES" / "django.po"
 
 
 class PaginasEnInglesTests(TestCase):
@@ -66,6 +66,7 @@ class PaginasEnInglesTests(TestCase):
         respuesta = self.carta(**INGLES)
 
         self.assertIn("Accept-Language", respuesta["Vary"])
+        self.assertIn("Cookie", respuesta["Vary"])
         self.assertEqual(respuesta["Content-Language"], "en")
 
     def test_los_mensajes_del_carrito_salen_en_ingles(self):
@@ -109,23 +110,32 @@ class RutasDelClienteTests(SimpleTestCase):
 
 
 class CatalogoDeTraduccionesTests(SimpleTestCase):
-    def entradas(self):
-        return {(msgid, plural): (msgstr, fuzzy) for msgid, plural, msgstr, fuzzy in leer_po(PO.read_text(encoding="utf-8")) if msgid}
+    """Cada idioma de LANGUAGES (salvo el español, que es el original) tiene su catálogo completo."""
+
+    def catalogos(self):
+        for codigo, _nombre in settings.LANGUAGES:
+            if codigo != settings.LANGUAGE_CODE:
+                yield codigo, Path(settings.BASE_DIR) / "locale" / to_locale(codigo) / "LC_MESSAGES" / "django.po"
+
+    def entradas(self, po):
+        return {(msgid, plural): (msgstr, fuzzy) for msgid, plural, msgstr, fuzzy in leer_po(po.read_text(encoding="utf-8")) if msgid}
 
     def test_cada_texto_marcado_tiene_traduccion(self):
-        entradas = self.entradas()
-        faltan = [t for t in textos_marcados() if t not in entradas or entradas[t][1] or not all(entradas[t][0])]
-
-        self.assertEqual(faltan, [], "Agrega estos textos a locale/en/LC_MESSAGES/django.po")
+        for codigo, po in self.catalogos():
+            with self.subTest(idioma=codigo):
+                entradas = self.entradas(po)
+                faltan = [t for t in textos_marcados() if t not in entradas or entradas[t][1] or not all(entradas[t][0])]
+                self.assertEqual(faltan, [], f"Agrega estos textos a {po.relative_to(settings.BASE_DIR)}")
 
     def test_las_traducciones_conservan_las_variables(self):
-        for (msgid, _plural), (msgstr, _fuzzy) in self.entradas().items():
-            variables = {parte.split(")s")[0] for parte in msgid.split("%(")[1:]}
-            for traduccion in msgstr:
-                with self.subTest(msgid=msgid):
-                    self.assertEqual({p.split(")s")[0] for p in traduccion.split("%(")[1:]}, variables)
+        for codigo, po in self.catalogos():
+            for (msgid, _plural), (msgstr, _fuzzy) in self.entradas(po).items():
+                variables = {parte.split(")s")[0] for parte in msgid.split("%(")[1:]}
+                for traduccion in msgstr:
+                    with self.subTest(idioma=codigo, msgid=msgid):
+                        self.assertEqual({p.split(")s")[0] for p in traduccion.split("%(")[1:]}, variables)
 
     def test_el_mo_esta_al_dia_con_el_po(self):
-        mo = PO.with_suffix(".mo")
-
-        self.assertEqual(mo.read_bytes(), compilar(PO), "Corre: python manage.py compilar_traducciones")
+        for codigo, po in self.catalogos():
+            with self.subTest(idioma=codigo):
+                self.assertEqual(po.with_suffix(".mo").read_bytes(), compilar(po), "Corre: python manage.py compilar_traducciones")
