@@ -25,7 +25,7 @@
     <p class="tk__ref">{{ intento.cuenta.mesa.local.nombre|upper }} · {% blocktranslate with numero=intento.cuenta.mesa.numero %}MESA {{ numero }}{% endblocktranslate %} · KIP-{{ pago.pk }}</p>
     {% if intento.pedido.nombre %}<p class="tk__nombre">{% blocktranslate with nombre=intento.pedido.nombre %}Para <strong>{{ nombre }}</strong>{% endblocktranslate %}</p>{% endif %}
     <p class="wp-estado">{% if enviado_cocina %}{% translate "Tu pedido está pagado y fue enviado a cocina. Puedes seguir su estado en Mis pedidos." %}{% else %}{% translate "El pago está registrado. Consulta al personal para revisar tu pedido." %}{% endif %}</p>
-    {% if enviado_cocina %}{% with e=intento.pedido|espera_estimada %}{% if e %}<p class="wp-espera"><strong>{% blocktranslate with desde=e.desde|time:"H:i" hasta=e.hasta|time:"H:i" %}Listo aprox. entre las {{ desde }} y las {{ hasta }}.{% endblocktranslate %}</strong>{% if e.alta_demanda %} {% translate "Hay muchos pedidos en cocina: podría demorar más de lo habitual." %}{% endif %}</p>{% endif %}{% endwith %}{% endif %}
+    {% if enviado_cocina %}{% with e=intento.pedido|espera_estimada %}{% if e %}<p class="wp-espera"><strong>{% if e.atrasado %}{% translate "Está tardando un poco más de lo habitual." %}{% else %}{% blocktranslate with desde=e.desde|time:"H:i" hasta=e.hasta|time:"H:i" %}Listo aprox. entre las {{ desde }} y las {{ hasta }}.{% endblocktranslate %}{% endif %}</strong>{% if e.alta_demanda %} {% translate "Hay muchos pedidos en cocina: podría demorar más de lo habitual." %}{% endif %}</p>{% endif %}{% endwith %}{% endif %}
     <div class="tk__corte"></div>
     {% for item in intento.detalle %}
     <div class="tk__linea">

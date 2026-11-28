@@ -797,3 +797,6 @@ msgstr "Payment cancelled. Your cart is saved and the order was not sent to the 
 
 msgid "Webpay aún no confirma un resultado final. Verifica antes de reintentar."
 msgstr "Webpay has not confirmed a final result yet. Check before trying again."
+
+msgid "Está tardando un poco más de lo habitual."
+msgstr "It is taking a little longer than usual."

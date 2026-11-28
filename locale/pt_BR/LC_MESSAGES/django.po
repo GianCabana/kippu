@@ -797,3 +797,6 @@ msgstr "Pagamento cancelado. Seu carrinho fica salvo e o pedido não foi para a 
 
 msgid "Webpay aún no confirma un resultado final. Verifica antes de reintentar."
 msgstr "O Webpay ainda não confirmou um resultado final. Verifique antes de tentar de novo."
+
+msgid "Está tardando un poco más de lo habitual."
+msgstr "Está demorando um pouco mais do que o normal."
