@@ -1,8 +1,9 @@
-"""Idioma según el teléfono, solo en las páginas del cliente (fase 3).
+"""Idioma de las páginas del cliente.
 
 Las páginas que se abren desde el QR (carta, carrito, pago, comprobante y Mis pedidos) usan el idioma
-del navegador (encabezado Accept-Language): inglés si el teléfono está en inglés y español en todo lo
-demás. El admin y los paneles del personal siguen siempre en español.
+elegido en el selector (cookie de idioma de Django); si no se eligió, el del navegador (encabezado
+Accept-Language), y si no es uno de LANGUAGES, español. El admin y los paneles del personal siguen
+siempre en español.
 """
 from django.conf import settings
 from django.utils import translation
@@ -27,7 +28,7 @@ class IdiomaDelClienteMiddleware:
             request.LANGUAGE_CODE = translation.get_language()
             respuesta = self.get_response(request)
         if cliente:
-            # La misma URL cambia según el idioma del teléfono: ningún caché debe mezclarlas.
-            patch_vary_headers(respuesta, ("Accept-Language",))
+            # La misma URL cambia según el idioma elegido o el del teléfono: ningún caché debe mezclarlas.
+            patch_vary_headers(respuesta, ("Accept-Language", "Cookie"))
             respuesta.headers.setdefault("Content-Language", request.LANGUAGE_CODE)
         return respuesta

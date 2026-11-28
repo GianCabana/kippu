@@ -749,3 +749,51 @@ msgid "Mesa %(numero)s · %(cantidad)s unidad"
 msgid_plural "Mesa %(numero)s · %(cantidad)s unidades"
 msgstr[0] "Table %(numero)s · %(cantidad)s item"
 msgstr[1] "Table %(numero)s · %(cantidad)s items"
+
+msgid "Idioma"
+msgstr "Language"
+
+msgid "No se pudo abrir Webpay. Tu carrito se conserva; puedes reintentar."
+msgstr "Webpay could not be opened. Your cart is saved; you can try again."
+
+msgid "El inicio está en curso. Vuelve a consultar este mismo intento."
+msgstr "The payment is still starting. Check this same attempt again."
+
+msgid "No se pudo verificar el resultado. No pagues de nuevo; consulta este mismo intento."
+msgstr "The result could not be verified. Do not pay again; check this same attempt."
+
+msgid "Transbank informa una autorización sin la confirmación de Kippu. No se envió a cocina; consulta al personal."
+msgstr "Transbank reports an authorization without Kippu's confirmation. It was not sent to the kitchen; please ask the staff."
+
+msgid "Falta el código de autorización. Consulta al personal antes de reintentar."
+msgstr "The authorization code is missing. Please ask the staff before trying again."
+
+msgid "Otra autorización existe para este pedido. Revisión del personal requerida."
+msgstr "Another authorization exists for this order. Staff review required."
+
+msgid "Pago registrado, pero el pedido cambió. No se envió a cocina; consulta al personal."
+msgstr "Payment recorded, but the order changed. It was not sent to the kitchen; please ask the staff."
+
+msgid "Pago del flujo anterior registrado. El personal debe revisar esta cuenta."
+msgstr "Payment from the previous flow recorded. The staff must review this bill."
+
+msgid "Intento anulado sin autorización en la consulta. Tu carrito se conserva. Puedes reintentar con un pago nuevo."
+msgstr "Attempt cancelled with no authorization found. Your cart is saved. You can try again with a new payment."
+
+msgid "Intento de prueba vencido, sin autorización en la consulta. Vuelve a la carta para iniciar un pago nuevo o cierra la mesa desde Caja."
+msgstr "Test attempt expired with no authorization found. Go back to the menu to start a new payment, or close the table from the cashier."
+
+msgid "El enlace inicial ya superó 5 minutos. No lo reutilices. En integración, verifica nuevamente al cumplirse 20 minutos desde su creación. En producción se requiere revisión del proveedor."
+msgstr "The initial link is more than 5 minutes old. Do not reuse it. In integration, check again 20 minutes after it was created. In production, the provider must review it."
+
+msgid "El pago no está completado. Puedes anularlo o reintentar el pago."
+msgstr "The payment is not complete. You can cancel it or try the payment again."
+
+msgid "Pago rechazado. Tu carrito se conserva y el pedido no pasó a cocina."
+msgstr "Payment declined. Your cart is saved and the order was not sent to the kitchen."
+
+msgid "Pago anulado. Tu carrito se conserva y el pedido no pasó a cocina."
+msgstr "Payment cancelled. Your cart is saved and the order was not sent to the kitchen."
+
+msgid "Webpay aún no confirma un resultado final. Verifica antes de reintentar."
+msgstr "Webpay has not confirmed a final result yet. Check before trying again."

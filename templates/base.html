@@ -1,5 +1,5 @@
 {% load static i18n %}<!doctype html>
-{% get_current_language as IDIOMA %}<html lang="{% if IDIOMA == 'en' %}en{% else %}es-CL{% endif %}">
+{% load idioma %}{% get_current_language as IDIOMA %}<html lang="{{ IDIOMA|etiqueta_lang }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

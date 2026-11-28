@@ -51,14 +51,14 @@
         {% if intento.ultimos_digitos %}<div><dt>{% translate "Tarjeta" %}</dt><dd>•••• {{ intento.ultimos_digitos }}</dd></div>{% endif %}
         {% if intento.pedido.mayoria_edad_confirmada %}<div><dt>{% translate "Control de edad" %}</dt><dd>{% translate "Confirmación +18 registrada" %}</dd></div>{% endif %}
     </dl>
-    {% if intento.observacion %}<p class="mensaje mensaje--warning">{{ intento.observacion }}</p>{% endif %}
+    {% if intento.observacion %}<p class="mensaje mensaje--warning">{% translate intento.observacion %}</p>{% endif %}
     <p class="tk__pie">{% translate "COMPROBANTE DE DEMOSTRACIÓN · AMBIENTE DE INTEGRACIÓN" %}<br>{% translate "Comprobante de pago. No válido como boleta." %}<br>{% translate "Precios con IVA incluido; la propina no está afecta a IVA." %}<br>{% translate "Pago de prueba: no es un cobro real." %}</p>
 </article>
 <div class="tk-perforado" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wp-acciones"><button class="boton boton--bloque tk-boton" id="imprimir" type="button">{% translate "Imprimir / Guardar como PDF" %}</button></div>
 {% else %}
 <h1 class="wp-titulo">{% if pendiente %}{% translate "Pago por verificar" %}{% else %}{% translate "Pago no completado" %}{% endif %}</h1>
-<p class="mensaje mensaje--warning">{% if intento.observacion %}{{ intento.observacion }}{% else %}{% translate "Todavía no hay un pago confirmado para este pedido." %}{% endif %}</p>
+<p class="mensaje mensaje--warning">{% if intento.observacion %}{% translate intento.observacion %}{% else %}{% translate "Todavía no hay un pago confirmado para este pedido." %}{% endif %}</p>
 <p class="wp-ref">{% blocktranslate with numero=intento.cuenta.mesa.numero cuenta=intento.cuenta_id %}Mesa {{ numero }} · Cuenta #{{ cuenta }}{% endblocktranslate %}</p>
 <p class="wp-nota">{% translate "Estado" %}: {{ intento.get_estado_display }}<br>{% translate "Inicio" %}: {{ intento.creado|date:"d/m/Y H:i" }} · {% blocktranslate with tiempo=intento.creado|timesince %}Hace {{ tiempo }}{% endblocktranslate %}</p>
 {% if puede_reintentar %}<div class="wp-acciones"><form method="post" action="{% url 'pedidos:webpay_reintentar' intento_id=intento.pk %}">{% csrf_token %}<input type="hidden" name="firma" value="{{ firma }}"><button class="boton boton--bloque" type="submit">{% translate "Reintentar pago" %}</button></form><p class="wp-nota">{% translate "Comprobaremos el intento anterior antes de iniciar otro pago." %}</p></div>{% endif %}

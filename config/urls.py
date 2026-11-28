@@ -26,6 +26,7 @@ admin.site.index_title = "Panel de Kippu"
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("idioma/", include("django.conf.urls.i18n")),
     path("pedidos/", include("pedidos.urls")),
     path("", include("carta.urls")),
     path(f"{settings.MEDIA_URL.strip('/')}/<path:ruta>", servir_media, name="media"),

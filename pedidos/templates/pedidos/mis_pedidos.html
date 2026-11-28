@@ -6,7 +6,7 @@
 {% block encabezado %}
 <header class="tk-barra">
     <div class="tk-barra__marca"><span class="logo logo--chico" aria-hidden="true">券</span><h1 class="tk-etiqueta">{% translate "MIS PEDIDOS" %}</h1></div>
-    <span class="tk-mesa">{{ mesa.local.nombre }} · {% blocktranslate with numero=mesa.numero %}Mesa {{ numero }}{% endblocktranslate %}</span>
+    <div class="tk-barra__acciones">{% include "fragmentos/selector_idioma.html" %}<span class="tk-mesa">{{ mesa.local.nombre }} · {% blocktranslate with numero=mesa.numero %}Mesa {{ numero }}{% endblocktranslate %}</span></div>
 </header>
 {% endblock %}
 {% block clase_main %}tk-cuerpo{% endblock %}
