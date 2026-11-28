@@ -113,7 +113,7 @@
                 <div class="categoria-cabecera"><h2 id="categoria-titulo-{{ forloop.counter }}">{{ grupo.grouper|traducido:"nombre" }}</h2></div>
                 <div class="productos">
                     {% for producto in grupo.list %}{% with grupos_producto=producto.grupos_opciones.all recibe=mesa.local.recibe_pedidos nombre=producto|traducido:"nombre" descripcion=producto|traducido:"descripcion" %}
-                        <article class="producto" data-producto="{{ producto.pk }}" data-busqueda="{{ producto.nombre }} {{ producto.nombre_en }} {{ producto.descripcion|default:'' }} {{ producto.descripcion_en }} {{ grupo.grouper.nombre }} {{ grupo.grouper.nombre_en }} {% if producto.requiere_mayoria_edad %}+18 alcohol mayor edad adults{% endif %}">
+                        <article class="producto" data-producto="{{ producto.pk }}" data-busqueda="{{ producto.nombre }} {{ nombre }} {{ producto.descripcion|default:'' }} {{ descripcion }} {{ grupo.grouper.nombre }} {{ grupo.grouper|traducido:"nombre" }} {% if producto.requiere_mayoria_edad %}+18 alcohol mayor edad adults{% endif %}">
                             <div class="producto__mini{% if not producto.imagen %} producto__mini--vacia{% endif %}">
                                 {% if producto.imagen %}<img src="{{ producto.imagen.url }}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('producto__mini--vacia')">{% endif %}
                                 <span>{% translate "Sin foto" %}</span>

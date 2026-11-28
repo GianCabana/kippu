@@ -48,8 +48,9 @@ def lista_carta(request, codigo=None):
                 "opciones",
                 queryset=OpcionProducto.objects.filter(activa=True).order_by(
                     "orden", "pk"
-                ),
-            )
+                ).prefetch_related("traducciones"),
+            ),
+            "traducciones",
         ).order_by("orden", "pk")
         productos = (
             Producto.objects.filter(
@@ -59,7 +60,9 @@ def lista_carta(request, codigo=None):
             )
             .select_related("categoria", "categoria__local")
             .prefetch_related(
-                Prefetch("grupos_opciones", queryset=grupos_opciones)
+                Prefetch("grupos_opciones", queryset=grupos_opciones),
+                "traducciones",
+                "categoria__traducciones",
             )
             .order_by("categoria__nombre", "categoria_id", "nombre")
         )

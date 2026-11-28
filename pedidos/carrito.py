@@ -63,6 +63,7 @@ class Carrito:
                 grupo__producto=producto,
             )
             .select_related("grupo")
+            .prefetch_related("traducciones", "grupo__traducciones")
             .order_by("grupo__orden", "grupo_id", "orden", "pk")
         )
         if len(opciones) != len(ids):
@@ -136,7 +137,7 @@ class Carrito:
         productos = Producto.objects.filter(
             pk__in=self.productos.keys(),
             categoria__local=self.mesa.local,
-        ).select_related("categoria", "categoria__local")
+        ).select_related("categoria", "categoria__local").prefetch_related("traducciones")
 
         ids_validos = {str(producto.pk) for producto in productos}
         ids_invalidos = set(self.productos) - ids_validos
