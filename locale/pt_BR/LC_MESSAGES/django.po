@@ -1,0 +1,799 @@
+# Kippu: tradução para o português do Brasil das páginas do cliente.
+# Se compila con: python manage.py compilar_traducciones
+msgid ""
+msgstr ""
+"Project-Id-Version: Kippu\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "(opcional)"
+msgstr "(opcional)"
+
+#, python-format
+msgid ", a nombre de <strong>%(nombre)s</strong>"
+msgstr ", em nome de <strong>%(nombre)s</strong>"
+
+msgid "Abre la cámara de tu teléfono."
+msgstr "Abra a câmera do seu celular."
+
+msgid "Abriendo Webpay"
+msgstr "Abrindo o Webpay"
+
+msgid "Abriendo Webpay…"
+msgstr "Abrindo o Webpay…"
+
+msgid "Abrir formulario de Webpay"
+msgstr "Abrir o formulário do Webpay"
+
+msgid "Actualizando carrito…"
+msgstr "Atualizando o carrinho…"
+
+msgid "Actualizar la carta"
+msgstr "Atualizar o cardápio"
+
+msgid "Acércate a caja a pagar"
+msgstr "Vá ao caixa para pagar"
+
+msgid "Agregar"
+msgstr "Adicionar"
+
+#, python-format
+msgid "Agregar %(nombre)s al carrito"
+msgstr "Adicionar %(nombre)s ao carrinho"
+
+#, python-format
+msgid "Agregar %(porcentaje)s"
+msgstr "Adicionar %(porcentaje)s"
+
+#, python-format
+msgid "Agregar una unidad de %(nombre)s"
+msgstr "Adicionar mais um(a) %(nombre)s"
+
+#, python-format
+msgid "Agregaste %(producto)s."
+msgstr "Você adicionou %(producto)s."
+
+msgid "Algo rico te espera."
+msgstr "Algo delicioso espera por você."
+
+msgid "Anulado"
+msgstr "Anulado"
+
+msgid "Anular pedido"
+msgstr "Anular pedido"
+
+#, python-format
+msgid "Anulaste el pedido #%(numero)s."
+msgstr "Você anulou o pedido nº %(numero)s."
+
+msgid "Apunta al código QR que está en tu mesa."
+msgstr "Aponte para o código QR da sua mesa."
+
+msgid "Así cocina sabe a quién entregarlo. Solo letras, sin números ni emojis."
+msgstr "Assim a cozinha sabe para quem entregar. Só letras, sem números nem emojis."
+
+msgid "Autorización"
+msgstr "Autorização"
+
+msgid "Aún no tienes pedidos en esta visita."
+msgstr "Você ainda não tem pedidos nesta visita."
+
+msgid "Bienvenido a"
+msgstr "Boas-vindas ao"
+
+msgid "Borrar búsqueda"
+msgstr "Limpar a busca"
+
+msgid "Buscar productos"
+msgstr "Buscar produtos"
+
+msgid "COMPROBANTE"
+msgstr "COMPROVANTE"
+
+msgid "COMPROBANTE DE DEMOSTRACIÓN · AMBIENTE DE INTEGRACIÓN"
+msgstr "COMPROVANTE DE DEMONSTRAÇÃO · AMBIENTE DE INTEGRAÇÃO"
+
+msgid "CRÉDITO"
+msgstr "CRÉDITO"
+
+msgid "Cambió la disponibilidad o el precio de una opción o producto. Vuelve a la carta y modifica el carrito antes de pagar."
+msgstr "A disponibilidade ou o preço de uma opção ou produto mudou. Volte ao cardápio e ajuste o carrinho antes de pagar."
+
+msgid "Anular este intento"
+msgstr "Cancelar esta tentativa"
+
+msgid "Anular y volver"
+msgstr "Cancelar e voltar"
+
+#, python-format
+msgid "Cantidad de %(nombre)s"
+msgstr "Quantidade de %(nombre)s"
+
+msgid "Carta"
+msgstr "Cardápio"
+
+msgid "Cerrar carrito"
+msgstr "Fechar o carrinho"
+
+msgid "Cerrar detalle"
+msgstr "Fechar os detalhes"
+
+msgid "Comprobante"
+msgstr "Comprovante"
+
+msgid "Comprobante de pago · Demostración"
+msgstr "Comprovante de pagamento · Demonstração"
+
+msgid "Comprobaremos el intento anterior antes de iniciar otro pago."
+msgstr "Vamos verificar a tentativa anterior antes de iniciar outro pagamento."
+
+msgid "Con opciones"
+msgstr "Com opções"
+
+msgid "Confirmación +18 registrada"
+msgstr "Confirmação +18 registrada"
+
+msgid "Confirmación obligatoria +18"
+msgstr "Confirmação obrigatória +18"
+
+msgid "Confirmación registrada"
+msgstr "Confirmação registrada"
+
+msgid "Confirmo que tengo 18 años o más."
+msgstr "Confirmo que tenho 18 anos ou mais."
+
+msgid "Consultar el estado de este intento"
+msgstr "Consultar o status desta tentativa"
+
+msgid "Control de edad"
+msgstr "Verificação de idade"
+
+msgid "Cómo pagas"
+msgstr "Como você paga"
+
+msgid "Debes confirmar que tienes 18 años o más para comprar los productos marcados +18."
+msgstr "Você precisa confirmar que tem 18 anos ou mais para comprar os produtos marcados +18."
+
+#, python-format
+msgid "Debes elegir una opción en %(grupo)s."
+msgstr "Você precisa escolher uma opção em %(grupo)s."
+
+msgid "Declaraste ser mayor de 18. Te pueden pedir identificación al entregar."
+msgstr "Você declarou ter mais de 18 anos. Podem pedir um documento na entrega."
+
+msgid "Demostración académica. Utiliza tarjetas de prueba del ambiente de integración."
+msgstr "Demonstração acadêmica. Use cartões de teste do ambiente de integração."
+
+msgid "Destacado de hoy"
+msgstr "Destaque de hoje"
+
+msgid "Domingo"
+msgstr "Domingo"
+
+msgid "DÉBITO"
+msgstr "DÉBITO"
+
+msgid "Débito o crédito. Te llevamos a Webpay y vuelves acá con el pedido confirmado."
+msgstr "Débito ou crédito. Levamos você ao Webpay e você volta aqui com o pedido confirmado."
+
+msgid "EFECTIVO"
+msgstr "DINHEIRO"
+
+msgid "El pago está registrado. Consulta al personal para revisar tu pedido."
+msgstr "O pagamento está registrado. Fale com a equipe para revisar o seu pedido."
+
+#, python-format
+msgid "El pedido #%(numero)s ya no se puede anular desde aquí."
+msgstr "O pedido nº %(numero)s não pode mais ser anulado por aqui."
+
+msgid "El pedido no está pendiente de pago. Revisa su estado con el personal."
+msgstr "O pedido não está aguardando pagamento. Confira o status com a equipe."
+
+msgid "El personal podrá solicitar identificación al entregar el pedido."
+msgstr "A equipe poderá pedir um documento ao entregar o pedido."
+
+msgid "El producto, sus opciones o su precio cambiaron. Modifica el carrito antes de pagar nuevamente."
+msgstr "O produto, as opções ou o preço mudaram. Ajuste o carrinho antes de pagar novamente."
+
+msgid "El subtotal del pedido cambió. Actualiza el carrito antes de pagar."
+msgstr "O subtotal do pedido mudou. Atualize o carrinho antes de pagar."
+
+#, python-format
+msgid "Elegir opciones de %(nombre)s"
+msgstr "Escolher opções de %(nombre)s"
+
+#, python-format
+msgid "Elige hasta %(maximo)s."
+msgstr "Escolha até %(maximo)s."
+
+msgid "Elige una opción"
+msgstr "Escolha uma opção"
+
+#, python-format
+msgid "Elige una opción de %(grupo)s."
+msgstr "Escolha uma opção de %(grupo)s."
+
+msgid "En cocina"
+msgstr "Na cozinha"
+
+msgid "En cocina · en cola"
+msgstr "Na cozinha · na fila"
+
+msgid "En cocina · preparando"
+msgstr "Na cozinha · preparando"
+
+msgid "En este momento no hay productos disponibles."
+msgstr "No momento não há produtos disponíveis."
+
+msgid "Entregado"
+msgstr "Entregue"
+
+msgid "Enviando a caja…"
+msgstr "Enviando ao caixa…"
+
+msgid "Ese producto ya está en el carrito con otra configuración. Quítalo antes de elegir opciones diferentes."
+msgstr "Esse produto já está no carrinho com outras opções. Remova-o antes de escolher opções diferentes."
+
+msgid "Esta cuenta está cerrada. Vuelve a la carta para una nueva compra."
+msgstr "Esta conta está fechada. Volte ao cardápio para fazer um novo pedido."
+
+msgid "Esta cuenta tiene un pago del flujo anterior. Consulta al personal."
+msgstr "Esta conta tem um pagamento do fluxo anterior. Fale com a equipe."
+
+msgid "Estado"
+msgstr "Status"
+
+msgid "Este intento es de una cuenta antigua. Anúlalo y vuelve a tu carrito para crear un pedido nuevo."
+msgstr "Esta tentativa é de uma conta antiga. Cancele-a e volte ao carrinho para criar um pedido novo."
+
+msgid "Este pedido aún no pasó a cocina. Revisa el pago antes de reintentar."
+msgstr "Este pedido ainda não foi para a cozinha. Confira o pagamento antes de tentar de novo."
+
+msgid "Este pedido contiene productos +18. La edad podrá verificarse al entregar."
+msgstr "Este pedido contém produtos +18. A idade poderá ser verificada na entrega."
+
+msgid "Este pedido ya no admite pagos. Actualiza tu carrito."
+msgstr "Este pedido não aceita mais pagamentos. Atualize o seu carrinho."
+
+msgid "Este pedido ya tiene un pago registrado."
+msgstr "Este pedido já tem um pagamento registrado."
+
+msgid "Existe un pago anterior de esta cuenta por verificar. Consulta al personal."
+msgstr "Há um pagamento anterior desta conta a verificar. Fale com a equipe."
+
+msgid "Explorar la carta"
+msgstr "Explorar o cardápio"
+
+msgid "Falta la confirmación de mayoría de edad. Vuelve a la carta antes de pagar."
+msgstr "Falta a confirmação de maioridade. Volte ao cardápio antes de pagar."
+
+msgid "Filtrar por categoría"
+msgstr "Filtrar por categoria"
+
+#, python-format
+msgid "Hace %(tiempo)s"
+msgstr "Há %(tiempo)s"
+
+msgid "Hay muchos pedidos en cocina."
+msgstr "A cozinha está com muitos pedidos."
+
+msgid "Hay muchos pedidos en cocina: podría demorar más de lo habitual."
+msgstr "A cozinha está com muitos pedidos: pode demorar mais do que o normal."
+
+msgid "Hay una cantidad o precio inválido en el carrito."
+msgstr "Há uma quantidade ou um preço inválido no carrinho."
+
+#, python-format
+msgid "IVA (%(tasa)s) incluido"
+msgstr "IVA (%(tasa)s) incluído"
+
+msgid "Imagen no disponible"
+msgstr "Imagem indisponível"
+
+msgid "Imprimir / Guardar como PDF"
+msgstr "Imprimir / Salvar como PDF"
+
+msgid "Inicio"
+msgstr "Início"
+
+msgid "Ir a la carta"
+msgstr "Ir ao cardápio"
+
+msgid "Jueves"
+msgstr "Quinta-feira"
+
+msgid "Kippu no guarda los datos de tu tarjeta: se ingresan en Webpay, no en Kippu."
+msgstr "O Kippu não guarda os dados do seu cartão: eles são digitados no Webpay, não no Kippu."
+
+msgid "La cocina está preparando tu pedido."
+msgstr "A cozinha está preparando o seu pedido."
+
+msgid "La cocina ya lo está haciendo"
+msgstr "A cozinha já está preparando"
+
+msgid "La propina es opcional y la calcula el servidor. Podrás revisar el total antes de entrar a Webpay."
+msgstr "A gorjeta é opcional e calculada pelo servidor. Você poderá conferir o total antes de entrar no Webpay."
+
+msgid "Listo"
+msgstr "Pronto"
+
+#, python-format
+msgid "Listo aprox. entre las %(desde)s y las %(hasta)s"
+msgstr "Pronto aprox. entre %(desde)s e %(hasta)s"
+
+#, python-format
+msgid "Listo aprox. entre las %(desde)s y las %(hasta)s."
+msgstr "Pronto aprox. entre %(desde)s e %(hasta)s."
+
+msgid "Los productos marcados +18 no se entregarán a menores de edad."
+msgstr "Os produtos marcados +18 não serão entregues a menores de idade."
+
+msgid "Lunes"
+msgstr "Segunda-feira"
+
+#, python-format
+msgid "MESA %(numero)s"
+msgstr "MESA %(numero)s"
+
+msgid "MIS PEDIDOS"
+msgstr "MEUS PEDIDOS"
+
+msgid "Martes"
+msgstr "Terça-feira"
+
+msgid "Medio de pago"
+msgstr "Forma de pagamento"
+
+#, python-format
+msgid "Mesa %(numero)s"
+msgstr "Mesa %(numero)s"
+
+#, python-format
+msgid "Mesa %(numero)s · Cuenta #%(cuenta)s"
+msgstr "Mesa %(numero)s · Conta nº %(cuenta)s"
+
+msgid "Mesa / Cuenta"
+msgstr "Mesa / Conta"
+
+msgid "Mis pedidos"
+msgstr "Meus pedidos"
+
+msgid "Miércoles"
+msgstr "Quarta-feira"
+
+#, python-format
+msgid "Máximo %(tope)s unidades de este producto."
+msgstr "No máximo %(tope)s unidades deste produto."
+
+msgid "Neto"
+msgstr "Líquido"
+
+msgid "Ningún pedido se marca como pagado sin la confirmación de Transbank. Si tienes dudas, consulta al personal."
+msgstr "Nenhum pedido é marcado como pago sem a confirmação da Transbank. Em caso de dúvida, fale com a equipe."
+
+msgid "No encontramos productos con esos filtros."
+msgstr "Não encontramos produtos com esses filtros."
+
+msgid "Comprobante de pago. No válido como boleta."
+msgstr "Comprovante de pagamento. Não é válido como nota fiscal."
+
+msgid "Pago de prueba: no es un cobro real."
+msgstr "Pagamento de teste: não é uma cobrança real."
+
+msgid "No hay opciones disponibles."
+msgstr "Não há opções disponíveis."
+
+msgid "No pudimos completar el regreso desde Webpay"
+msgstr "Não conseguimos concluir o retorno do Webpay"
+
+msgid "No pudimos confirmar el cambio. Actualiza la carta para ver el estado antes de volver a intentarlo."
+msgstr "Não conseguimos confirmar a alteração. Atualize o cardápio para ver a situação antes de tentar de novo."
+
+msgid "Obligatorio"
+msgstr "Obrigatório"
+
+msgid "Opcional"
+msgstr "Opcional"
+
+msgid "Orden de compra"
+msgstr "Ordem de compra"
+
+msgid "PAGADO EN CAJA"
+msgstr "PAGO NO CAIXA"
+
+#, python-format
+msgid "PEDIDO #%(numero)s · MESA %(mesa_numero)s"
+msgstr "PEDIDO Nº %(numero)s · MESA %(mesa_numero)s"
+
+msgid "Pagado"
+msgstr "Pago"
+
+msgid "Pagar"
+msgstr "Pagar"
+
+msgid "Pagar con Webpay"
+msgstr "Pagar com Webpay"
+
+msgid "Pagar en caja"
+msgstr "Pagar no caixa"
+
+msgid "Pagas solo el valor del pedido"
+msgstr "Você paga só o valor do pedido"
+
+msgid "Pago"
+msgstr "Pagamento"
+
+msgid "Pago autorizado"
+msgstr "Pagamento aprovado"
+
+msgid "Pago no completado"
+msgstr "Pagamento não concluído"
+
+msgid "Pago pendiente"
+msgstr "Pagamento pendente"
+
+msgid "Pago por verificar"
+msgstr "Pagamento a verificar"
+
+#, python-format
+msgid "Para <strong>%(nombre)s</strong>"
+msgstr "Para <strong>%(nombre)s</strong>"
+
+msgid "Para pedir, escanea el QR de tu mesa"
+msgstr "Para pedir, escaneie o QR da sua mesa"
+
+msgid "Para volver a pedir, escanea el código QR de tu mesa."
+msgstr "Para pedir de novo, escaneie o código QR da sua mesa."
+
+#, python-format
+msgid "Pedido #%(numero)s"
+msgstr "Pedido nº %(numero)s"
+
+#, python-format
+msgid "Pedido #%(numero)s enviado. Acércate a caja para pagar tu pedido."
+msgstr "Pedido nº %(numero)s enviado. Vá ao caixa para pagar o seu pedido."
+
+msgid "Pedidos anteriores"
+msgstr "Pedidos anteriores"
+
+msgid "Pedidos cerrados por ahora"
+msgstr "Pedidos fechados no momento"
+
+msgid "Pedidos cerrados por ahora."
+msgstr "Pedidos fechados no momento."
+
+msgid "Pedidos cerrados por ahora. Puedes ver la carta; para pedir, consulta al personal."
+msgstr "Pedidos fechados no momento. Você pode ver o cardápio; para pedir, fale com a equipe."
+
+msgid "Pedir algo más"
+msgstr "Pedir mais alguma coisa"
+
+msgid "Por pagar en caja"
+msgstr "A pagar no caixa"
+
+msgid "Precios con IVA incluido; la propina no está afecta a IVA."
+msgstr "Preços com IVA incluído; a gorjeta não tem IVA."
+
+#, python-format
+msgid "Pregunta por el <strong>pedido #%(numero)s</strong>"
+msgstr "Pergunte pelo <strong>pedido nº %(numero)s</strong>"
+
+msgid "Preparando pago…"
+msgstr "Preparando o pagamento…"
+
+msgid "Producto para mayores de 18 años"
+msgstr "Produto para maiores de 18 anos"
+
+msgid "Propina"
+msgstr "Gorjeta"
+
+msgid "Propina opcional"
+msgstr "Gorjeta opcional"
+
+#, python-format
+msgid "Puedes agregar hasta %(maximo)s unidades de cada producto."
+msgstr "Você pode adicionar até %(maximo)s unidades de cada produto."
+
+#, python-format
+msgid "Puedes elegir hasta %(maximo)s opciones en %(grupo)s."
+msgstr "Você pode escolher até %(maximo)s opções em %(grupo)s."
+
+msgid "Puedes mirar la carta, pero en este momento no se reciben pedidos. Para pedir, consulta al personal."
+msgstr "Você pode ver o cardápio, mas no momento não estamos recebendo pedidos. Para pedir, fale com a equipe."
+
+msgid "Puedes mirar la carta. Para pedir, consulta al personal."
+msgstr "Você pode ver o cardápio. Para pedir, fale com a equipe."
+
+#, python-format
+msgid "Quitar una unidad de %(nombre)s"
+msgstr "Remover um(a) %(nombre)s"
+
+#, python-format
+msgid "Quitaste una unidad de %(producto)s."
+msgstr "Você removeu um(a) %(producto)s."
+
+msgid "Regreso desde Webpay"
+msgstr "Retorno do Webpay"
+
+msgid "Reintentar pago"
+msgstr "Tentar pagar de novo"
+
+msgid "Resuelve el pago en curso antes de modificar el carrito."
+msgstr "Conclua o pagamento em andamento antes de alterar o carrinho."
+
+msgid "Revisar el pago"
+msgstr "Conferir o pagamento"
+
+msgid "Seguir explorando"
+msgstr "Continuar explorando"
+
+msgid "Selecciona una opción de propina válida."
+msgstr "Escolha uma opção de gorjeta válida."
+
+msgid "Serás redirigido a Webpay"
+msgstr "Você será redirecionado ao Webpay"
+
+msgid "Si anulaste, cerraste el formulario o Webpay muestra un error, vuelve al resultado para reintentar."
+msgstr "Se você cancelou, fechou o formulário ou o Webpay mostra um erro, volte ao resultado para tentar de novo."
+
+msgid "Si la cámara no lo reconoce, pídele ayuda al personal."
+msgstr "Se a câmera não reconhecer, peça ajuda à equipe."
+
+#, python-format
+msgid "Si pagas ahora, tu pedido podría tardar unos %(minimo)s–%(maximo)s minutos."
+msgstr "Se você pagar agora, o seu pedido pode levar uns %(minimo)s–%(maximo)s minutos."
+
+msgid "Sin foto"
+msgstr "Sem foto"
+
+msgid "Sin propina"
+msgstr "Sem gorjeta"
+
+msgid "Solo letras, espacios, guion, apóstrofe y punto."
+msgstr "Só letras, espaços, hífen, apóstrofo e ponto."
+
+#, python-format
+msgid "Solo puedes elegir una opción en %(grupo)s."
+msgstr "Você só pode escolher uma opção em %(grupo)s."
+
+msgid "Subtotal"
+msgstr "Subtotal"
+
+msgid "Sábado"
+msgstr "Sábado"
+
+msgid "Sí, anular"
+msgstr "Sim, anular"
+
+msgid "Tarjeta"
+msgstr "Cartão"
+
+msgid "Tarjeta · Webpay Plus"
+msgstr "Cartão · Webpay Plus"
+
+msgid "Te estamos llevando al formulario de pago."
+msgstr "Estamos levando você ao formulário de pagamento."
+
+msgid "Te lo llevamos a la mesa"
+msgstr "Levamos até a sua mesa"
+
+msgid "Tienes un pago con Webpay en curso. Resuélvelo antes de pagar en caja."
+msgstr "Você tem um pagamento com Webpay em andamento. Conclua-o antes de pagar no caixa."
+
+msgid "Toca el enlace que aparece y verás la carta de tu mesa."
+msgstr "Toque no link que aparecer e você verá o cardápio da sua mesa."
+
+msgid "Todavía no hay un pago confirmado para este pedido."
+msgstr "Ainda não há um pagamento confirmado para este pedido."
+
+msgid "Todo"
+msgstr "Tudo"
+
+msgid "Todos los precios están expresados en pesos chilenos."
+msgstr "Todos os preços estão em pesos chilenos."
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Total a pagar"
+msgstr "Total a pagar"
+
+msgid "Total pagado"
+msgstr "Total pago"
+
+#, python-format
+msgid "Total · Mesa %(numero)s"
+msgstr "Total · Mesa %(numero)s"
+
+msgid "Tu carrito está vacío."
+msgstr "Seu carrinho está vazio."
+
+msgid "Tu carrito está vacío. Explora la carta y agrega lo que más te guste."
+msgstr "Seu carrinho está vazio. Explore o cardápio e adicione o que mais gostar."
+
+msgid "Tu carrito se guarda, pero no se puede pagar. Para pedir, consulta al personal."
+msgstr "Seu carrinho fica salvo, mas não pode ser pago. Para pedir, fale com a equipe."
+
+msgid "Tu navegador volvió sin los datos del pago, así que no sabemos cómo terminó."
+msgstr "Seu navegador voltou sem os dados do pagamento, então não sabemos como terminou."
+
+msgid "Tu pedido"
+msgstr "Seu pedido"
+
+msgid "Tu pedido aún no se envía a cocina. El carrito se conserva hasta confirmar el pago."
+msgstr "Seu pedido ainda não foi enviado à cozinha. O carrinho fica salvo até o pagamento ser confirmado."
+
+msgid "Tu pedido está listo. Te lo llevamos a la mesa."
+msgstr "Seu pedido está pronto. Levamos até a sua mesa."
+
+msgid "Tu pedido está pagado y fue enviado a cocina. Puedes seguir su estado en Mis pedidos."
+msgstr "Seu pedido está pago e foi enviado à cozinha. Você pode acompanhá-lo em Meus pedidos."
+
+msgid "Tu pedido fue entregado."
+msgstr "Seu pedido foi entregue."
+
+msgid "Tu pedido llega a cocina cuando se confirma el pago: con Webpay al instante; en caja, cuando el personal te cobre (efectivo o tarjeta)."
+msgstr "Seu pedido chega à cozinha quando o pagamento é confirmado: com Webpay, na hora; no caixa, quando a equipe cobrar (dinheiro ou cartão)."
+
+msgid "Tu pedido llegó a cocina"
+msgstr "Seu pedido chegou à cozinha"
+
+msgid "Tu pedido llegó a cocina."
+msgstr "Seu pedido chegou à cozinha."
+
+msgid "Tu pedido, una vez pagado, empezará a prepararse. Si no se paga en 30 minutos, se anulará."
+msgstr "Depois de pago, seu pedido começará a ser preparado. Se não for pago em 30 minutos, será anulado."
+
+msgid "Tu sesión necesita actualizarse. Recarga la carta antes de continuar."
+msgstr "Sua sessão precisa ser atualizada. Recarregue o cardápio antes de continuar."
+
+msgid "Un producto ya no está disponible. Revisa tu carrito."
+msgstr "Um produto não está mais disponível. Confira o seu carrinho."
+
+msgid "Una opción seleccionada no es válida."
+msgstr "Uma opção selecionada não é válida."
+
+msgid "Una opción ya no está disponible. Vuelve a elegir el producto."
+msgstr "Uma opção não está mais disponível. Escolha o produto de novo."
+
+msgid "Venta exclusiva para mayores de 18 años."
+msgstr "Venda exclusiva para maiores de 18 anos."
+
+#, python-format
+msgid "Ver %(nombre)s, destacado de hoy"
+msgstr "Ver %(nombre)s, destaque de hoje"
+
+msgid "Ver carrito"
+msgstr "Ver carrinho"
+
+#, python-format
+msgid "Ver detalle de %(nombre)s"
+msgstr "Ver detalhes de %(nombre)s"
+
+msgid "Ver la carta"
+msgstr "Ver o cardápio"
+
+msgid "Ver mi carrito"
+msgstr "Ver meu carrinho"
+
+msgid "Ver mis pedidos"
+msgstr "Ver meus pedidos"
+
+#, python-format
+msgid "Ver pago / comprobante del pedido #%(numero)s"
+msgstr "Ver pagamento / comprovante do pedido nº %(numero)s"
+
+msgid "Ver toda la carta"
+msgstr "Ver todo o cardápio"
+
+msgid "Verificar con Transbank"
+msgstr "Verificar com a Transbank"
+
+msgid "Viernes"
+msgstr "Sexta-feira"
+
+msgid "Volver"
+msgstr "Voltar"
+
+msgid "Volver a la carta"
+msgstr "Voltar ao cardápio"
+
+msgid "Volver al resultado del pago"
+msgstr "Voltar ao resultado do pagamento"
+
+msgid "Ya tienes un pedido por pagar en caja. Págalo o anúlalo antes de pedir otro."
+msgstr "Você já tem um pedido a pagar no caixa. Pague ou anule esse pedido antes de fazer outro."
+
+msgid "hay muchos pedidos en cocina"
+msgstr "a cozinha está com muitos pedidos"
+
+msgid "por unidad"
+msgstr "por unidade"
+
+msgid "propina incluida"
+msgstr "gorjeta incluída"
+
+msgid "redondeado hacia arriba al peso"
+msgstr "arredondado para cima ao peso"
+
+msgid "sin propina"
+msgstr "sem gorjeta"
+
+msgid "unidad"
+msgstr "unidade"
+
+msgid "unidades"
+msgstr "unidades"
+
+msgid "¡Que lo disfrutes!"
+msgstr "Bom apetite!"
+
+msgid "¿Deseas agregar propina?"
+msgstr "Deseja adicionar gorjeta?"
+
+#, python-format
+msgid "¿Deseas anular el pedido #%(numero)s?"
+msgstr "Deseja anular o pedido nº %(numero)s?"
+
+msgid "¿Para quién es?"
+msgstr "Para quem é?"
+
+msgid "¿Qué se te antoja?"
+msgstr "O que você quer comer hoje?"
+
+#, python-format
+msgid "Mesa %(numero)s · %(cantidad)s unidad"
+msgid_plural "Mesa %(numero)s · %(cantidad)s unidades"
+msgstr[0] "Mesa %(numero)s · %(cantidad)s unidade"
+msgstr[1] "Mesa %(numero)s · %(cantidad)s unidades"
+
+msgid "Idioma"
+msgstr "Idioma"
+
+msgid "No se pudo abrir Webpay. Tu carrito se conserva; puedes reintentar."
+msgstr "Não foi possível abrir o Webpay. Seu carrinho fica salvo; você pode tentar de novo."
+
+msgid "El inicio está en curso. Vuelve a consultar este mismo intento."
+msgstr "O pagamento ainda está começando. Consulte esta mesma tentativa de novo."
+
+msgid "No se pudo verificar el resultado. No pagues de nuevo; consulta este mismo intento."
+msgstr "Não foi possível verificar o resultado. Não pague de novo; consulte esta mesma tentativa."
+
+msgid "Transbank informa una autorización sin la confirmación de Kippu. No se envió a cocina; consulta al personal."
+msgstr "A Transbank informa uma autorização sem a confirmação do Kippu. O pedido não foi enviado à cozinha; fale com a equipe."
+
+msgid "Falta el código de autorización. Consulta al personal antes de reintentar."
+msgstr "Falta o código de autorização. Fale com a equipe antes de tentar de novo."
+
+msgid "Otra autorización existe para este pedido. Revisión del personal requerida."
+msgstr "Já existe outra autorização para este pedido. É necessária a revisão da equipe."
+
+msgid "Pago registrado, pero el pedido cambió. No se envió a cocina; consulta al personal."
+msgstr "Pagamento registrado, mas o pedido mudou. Não foi enviado à cozinha; fale com a equipe."
+
+msgid "Pago del flujo anterior registrado. El personal debe revisar esta cuenta."
+msgstr "Pagamento do fluxo anterior registrado. A equipe deve revisar esta conta."
+
+msgid "Intento anulado sin autorización en la consulta. Tu carrito se conserva. Puedes reintentar con un pago nuevo."
+msgstr "Tentativa cancelada sem autorização na consulta. Seu carrinho fica salvo. Você pode tentar de novo com um novo pagamento."
+
+msgid "Intento de prueba vencido, sin autorización en la consulta. Vuelve a la carta para iniciar un pago nuevo o cierra la mesa desde Caja."
+msgstr "Tentativa de teste expirada, sem autorização na consulta. Volte ao cardápio para iniciar um novo pagamento ou feche a mesa no Caixa."
+
+msgid "El enlace inicial ya superó 5 minutos. No lo reutilices. En integración, verifica nuevamente al cumplirse 20 minutos desde su creación. En producción se requiere revisión del proveedor."
+msgstr "O link inicial já passou de 5 minutos. Não o reutilize. Em integração, verifique de novo quando completar 20 minutos desde a criação. Em produção, é necessária a revisão do provedor."
+
+msgid "El pago no está completado. Puedes anularlo o reintentar el pago."
+msgstr "O pagamento não foi concluído. Você pode cancelá-lo ou tentar pagar de novo."
+
+msgid "Pago rechazado. Tu carrito se conserva y el pedido no pasó a cocina."
+msgstr "Pagamento recusado. Seu carrinho fica salvo e o pedido não foi para a cozinha."
+
+msgid "Pago anulado. Tu carrito se conserva y el pedido no pasó a cocina."
+msgstr "Pagamento cancelado. Seu carrinho fica salvo e o pedido não foi para a cozinha."
+
+msgid "Webpay aún no confirma un resultado final. Verifica antes de reintentar."
+msgstr "O Webpay ainda não confirmou um resultado final. Verifique antes de tentar de novo."

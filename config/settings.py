@@ -166,6 +166,7 @@ LANGUAGE_CODE = 'es-cl'
 LANGUAGES = [
     ('es-cl', 'Español'),
     ('en', 'English'),
+    ('pt-br', 'Português'),
 ]
 LOCALE_PATHS = [BASE_DIR / 'locale']
 LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365

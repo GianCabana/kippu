@@ -186,10 +186,71 @@ PRODUCTOS_EN = {
     "Agua mineral": ("Mineral water", "Mineral water in an individual bottle, served cold."),
 }
 
+# Portugués de Brasil de la carta. Los nombres de platos peruanos se dejan como en la carta original.
+CATEGORIAS_PT = {
+    "Piqueos": "Petiscos",
+    "Entradas y ceviches": "Entradas e ceviches",
+    "Fondos": "Pratos principais",
+    "Postres": "Sobremesas",
+    "Barra": "Bebidas",
+}
+GRUPOS_PT = {"Tamaño": "Tamanho", "Acompañamiento": "Acompanhamento", "Agregados": "Adicionais"}
+OPCIONES_PT = {
+    "Personal": "Individual",
+    "Para compartir": "Para compartilhar",
+    "Arroz blanco": "Arroz branco",
+    "Papas fritas": "Batata frita",
+    "Ambos": "Os dois",
+    "Huevo frito": "Ovo frito",
+    "Porción extra de arroz": "Porção extra de arroz",
+    "Simple": "Simples",
+    "Doble": "Duplo",
+    "Vaso": "Copo",
+    "Jarra": "Jarra",
+}
+PRODUCTOS_PT = {
+    "Causa limeña clásica": ("Causa limeña clássica", "Purê frio de batata amarela temperado com ají amarillo e limão, recheado com frango, maionese e abacate. Com ovo cozido e azeitona botija."),
+    "Papa a la huancaína": ("Batata à huancaína", "Fatias de batata cozida cobertas com um molho cremoso de ají amarillo e queijo fresco, sobre folhas de alface. Com ovo cozido e azeitonas botija."),
+    "Anticuchos de corazón (2 palitos)": ("Anticuchos de coração (2 espetos)", "Dois espetos de coração bovino marinados em ají panca e grelhados. Com batata dourada, milho andino e molho de rocoto."),
+    "Yuquitas fritas con huancaína": ("Mandioca frita com huancaína", "Palitos de mandioca frita, crocantes por fora e macios por dentro, com salsinha. Com molho huancaína de ají amarillo e queijo fresco para molhar."),
+    "Tequeños de queso (6 u.)": ("Tequeños de queijo (6 un.)", "Seis rolinhos de massa wonton recheados com queijo fresco derretido, fritos até ficarem dourados e crocantes. Com guacamole à parte."),
+    "Chicharrón de pollo": ("Frango crocante", "Pedaços de frango marinados, empanados e fritos até ficarem crocantes. Com salsa criolla de cebola roxa e tomate, molho de ají amarillo e limão."),
+    "Ceviche clásico": ("Ceviche clássico", "Peixe branco marinado no limão com cebola roxa, coentro e ají limo. Com batata-doce glaceada, milho andino e cancha."),
+    "Ceviche mixto": ("Ceviche misto", "Peixe branco, camarão, lula e mexilhões marinados no limão com cebola roxa, coentro e ají limo. Com batata-doce glaceada, milho andino e alface."),
+    "Tiradito de corvina": ("Tiradito de corvina", "Fatias finas de corvina em um molho cremoso de ají amarillo e limão, com cebola roxa, ají limo e coentro. Com cancha tostada."),
+    "Pulpo al olivo": ("Polvo ao molho de azeitona", "Fatias finas de polvo cobertas com um creme de azeitonas botija, com azeite, azeitonas e torradas."),
+    "Causa de camarones": ("Causa de camarão", "Camadas de purê frio de batata amarela com ají amarillo e limão, recheadas com camarão, maionese e abacate. Com camarões e molho rosé por cima."),
+    "Leche de tigre": ("Leche de tigre", "Caldo de ceviche de peixe branco com limão, ají limo, cebola roxa e coentro, servido em copo e com um camarão por cima. Com milho andino, cancha e limão."),
+    "Choritos a la chalaca": ("Mexilhões à chalaca", "Mexilhões cozidos servidos na concha, cobertos com salsa chalaca de cebola roxa, tomate, ají limo, coentro e limão. Servidos frios com uma fatia de limão."),
+    "Lomo saltado": ("Lomo saltado", "Tiras de filé-mignon salteadas no wok bem quente com cebola roxa, tomate, ají amarillo, molho de soja e vinagre, finalizadas com coentro picado."),
+    "Pescado a lo macho": ("Peixe a lo macho", "Filé de peixe frito coberto com um molho cremoso e picante de frutos do mar (camarão, lula, mexilhões e polvo) com ají panca e ají amarillo."),
+    "Seco de cordero": ("Seco de cordeiro", "Cordeiro cozido lentamente em um molho de coentro, ají amarillo e chicha de jora, com pedaços de batata amarela. Com feijão ensopado e salsa criolla."),
+    "Arroz con mariscos": ("Arroz com frutos do mar", "Arroz cremoso com ají panca e ají amarillo, camarão, lula, mexilhões e vieiras, com ervilha e pimentão. Com salsa criolla."),
+    "Chaufa de mariscos": ("Chaufa de frutos do mar", "Arroz salteado no wok com camarão, lula, mexilhões, pedaços de peixe, ovo mexido, pimentão e cebolinha, temperado com molho de soja e óleo de gergelim."),
+    "Tallarín saltado criollo": ("Talharim salteado crioulo", "Talharim salteado no wok bem quente com tiras de filé-mignon, cebola roxa, tomate e cebolinha, temperado com molho de soja, vinagre e ají amarillo."),
+    "Ají de gallina": ("Ají de gallina", "Frango desfiado em um molho cremoso de ají amarillo, pão, leite e nozes, sobre batata amarela. Com ovo cozido e azeitona botija."),
+    "Cau cau": ("Cau cau", "Ensopado de bucho com batata em cubos e ervilha em um molho de ají amarillo e cúrcuma. Finalizado com folhas de hortelã fresca."),
+    "Chaufa de pollo": ("Chaufa de frango", "Arroz salteado no wok com pedaços de frango, ovo mexido, pimentão e cebolinha, temperado com molho de soja e óleo de gergelim."),
+    "Suspiro limeño": ("Suspiro limeño", "Doce de leite cremoso coberto com merengue ao vinho do Porto e um toque de canela."),
+    "Picarones (6 u.)": ("Picarones (6 un.)", "Seis argolas fritas de massa de abóbora e batata-doce, com calda de chancaca aromatizada com canela e laranja."),
+    "Tres leches": ("Bolo três leites", "Pão de ló fofinho embebido em leite evaporado, leite condensado e creme de leite, coberto com chantili e canela. Com um morango."),
+    "Mazamorra morada": ("Mazamorra de milho roxo", "Doce espesso de milho roxo cozido com pedaços de abacaxi, uvas-passas e canela, servido em tigela e polvilhado com canela em pó."),
+    "Arroz con leche": ("Arroz-doce", "Arroz cozido lentamente no leite com açúcar, canela e cravo até ficar cremoso. Servido em tigela com um pau de canela e canela em pó."),
+    "Pisco sour": ("Pisco sour", "Pisco, suco de limão, xarope de açúcar e clara de ovo, batidos e servidos com gotas de angostura."),
+    "Chilcano de pisco": ("Chilcano de pisco", "Pisco com ginger ale, suco de limão, gelo e gotas de angostura, servido em copo alto com uma fatia de limão."),
+    "Maracuyá sour": ("Maracujá sour", "Pisco, suco de maracujá, suco de limão, xarope de açúcar e clara de ovo, batidos e servidos com sementes de maracujá e hortelã."),
+    "Cerveza artesanal": ("Cerveja artesanal", "Cerveja artesanal clara em garrafa individual, servida gelada com copo."),
+    "Chicha morada": ("Chicha morada", "Bebida de milho roxo fervido com abacaxi, maçã, canela e cravo, com um toque de limão. Sem álcool."),
+    "Limonada de hierbabuena": ("Limonada de hortelã", "Limonada de limão espremido na hora, batida com folhas frescas de hortelã, adoçada e servida bem gelada com gelo e uma fatia de limão. Sem álcool."),
+    "Inca Kola": ("Inca Kola", "Refrigerante peruano amarelo de sabor doce, servido gelado."),
+    "Agua mineral": ("Água mineral", "Água mineral em garrafa individual, servida gelada."),
+}
+
 # Un diccionario por idioma (código de LANGUAGES): categorías, productos (nombre, descripción),
 # grupos y opciones, con el nombre en español como llave.
 TRADUCCIONES = {
     "en": (CATEGORIAS_EN, PRODUCTOS_EN, GRUPOS_EN, OPCIONES_EN),
+    "pt-br": (CATEGORIAS_PT, PRODUCTOS_PT, GRUPOS_PT, OPCIONES_PT),
 }
 
 # Destacado del día de La Casa Causa (fase 3): día de la semana (lunes = 0) → productos.
