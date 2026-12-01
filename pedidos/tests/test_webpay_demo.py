@@ -4,7 +4,7 @@ from unittest.mock import patch
 from django.contrib.auth import get_user_model
 from django.test import TestCase, Client
 from django.urls import reverse
-from mesas.models import Mesa
+from mesas.models import Local, Mesa
 from carta.models import Producto
 from ..models import Cuenta, Pedido, Pago, IntentoWebpay
 from ..pagos import resolver_intento
@@ -15,8 +15,8 @@ from mesas.models import PerfilPersonal
 
 class PagoPrevioTests(TestCase):
     def setUp(self):
-        self.mesa = Mesa.objects.create(numero=901, activa=True)
-        categoria = Producto._meta.get_field('categoria').remote_field.model.objects.create(nombre='Pruebas', activa=True)
+        self.mesa = Mesa.objects.create(local=Local.objects.create(nombre='Local de prueba', slug='local-de-prueba'), numero=901, activa=True)
+        categoria = Producto._meta.get_field('categoria').remote_field.model.objects.create(local=self.mesa.local, nombre='Pruebas', activa=True)
         self.producto = Producto.objects.create(categoria=categoria, nombre='Producto prueba', precio=3500, disponible=True)
         self.staff = get_user_model().objects.create_user(username='cocina_test', password='Pruebas123!', is_staff=True)
         PerfilPersonal.objects.create(usuario=self.staff, local=self.mesa.local)

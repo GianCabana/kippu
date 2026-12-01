@@ -3,14 +3,15 @@ from unittest.mock import patch
 from django.test import Client, TestCase
 from django.urls import reverse
 from carta.models import Categoria, Producto
-from mesas.models import Mesa
+from mesas.models import Local, Mesa
 from pedidos.carrito import Carrito
 
 
 class CarritoHtmxTests(TestCase):
     def setUp(self):
-        self.mesa = Mesa.objects.create(numero=991)
-        categoria = Categoria.objects.create(nombre='Pruebas')
+        local = Local.objects.create(nombre='Local de prueba', slug='local-de-prueba')
+        self.mesa = Mesa.objects.create(local=local, numero=991)
+        categoria = Categoria.objects.create(local=local, nombre='Pruebas')
         self.producto = Producto.objects.create(nombre='Prueba carrito', categoria=categoria, precio=2500)
         claves = {'codigo': self.mesa.codigo, 'producto_id': self.producto.pk}
         self.url = reverse('pedidos:agregar', kwargs=claves)

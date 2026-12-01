@@ -8,7 +8,7 @@ from . import test_webpay_demo as base
 from ..models import IntentoWebpay, Pago
 from ..pagos import resolver_intento
 from carta.models import Categoria, Producto
-from mesas.models import Mesa
+from mesas.models import Local, Mesa
 
 
 class PropinaTests(TestCase):
@@ -78,8 +78,8 @@ class PropinaTests(TestCase):
 
 class PropinaCarritoTests(TestCase):
     def setUp(self):
-        self.mesa = Mesa.objects.create(numero=993)
-        categoria = Categoria.objects.create(nombre='Propina carrito')
+        self.mesa = Mesa.objects.create(local=Local.objects.create(nombre='Local de prueba', slug='local-de-prueba'), numero=993)
+        categoria = Categoria.objects.create(local=self.mesa.local, nombre='Propina carrito')
         self.producto = Producto.objects.create(nombre='Plato', categoria=categoria, precio=3333)
         self.agregar = reverse('pedidos:agregar', kwargs={'codigo': self.mesa.codigo, 'producto_id': self.producto.pk})
         self.carta = reverse('carta:por_mesa', kwargs={'codigo': self.mesa.codigo})

@@ -5,14 +5,14 @@ from django.urls import reverse
 from django.utils import timezone
 
 from carta.models import Categoria, Producto
-from mesas.models import Mesa
+from mesas.models import Local, Mesa
 
 from ..models import Cuenta, DetallePedido, IntentoWebpay, Pago, Pedido
 
 
 class CierrePerezosoTests(TestCase):
     def setUp(self):
-        self.mesa = Mesa.objects.create(numero=903, activa=True)
+        self.mesa = Mesa.objects.create(local=Local.objects.create(nombre='Local de prueba', slug='local-de-prueba'), numero=903, activa=True)
         self.cuenta = Cuenta.objects.create(mesa=self.mesa)
         categoria = Categoria.objects.create(nombre='Perezoso', local=self.mesa.local)
         self.producto = Producto.objects.create(categoria=categoria, nombre='Producto', precio=3500)

@@ -37,7 +37,6 @@ class Mesa(models.Model):
         Local,
         on_delete=models.PROTECT,
         related_name="mesas",
-        default=local_principal_pk,
     )
     numero = models.PositiveSmallIntegerField(
         validators=[MinValueValidator(1)],

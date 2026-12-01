@@ -3,7 +3,7 @@ from unittest.mock import patch
 from django.contrib.auth import get_user_model
 from django.test import TestCase, Client
 from django.urls import reverse
-from mesas.models import Mesa, PerfilPersonal
+from mesas.models import Local, Mesa, PerfilPersonal
 from carta.models import Producto
 from ..models import Cuenta, Pedido, DetallePedido, Pago, IntentoWebpay
 from ..cierre import cerrar_cuenta
@@ -12,9 +12,9 @@ from ..pagos import ErrorPago
 
 class CierreMesaTests(TestCase):
     def setUp(self):
-        self.mesa=Mesa.objects.create(numero=902,activa=True)
+        self.mesa=Mesa.objects.create(local=Local.objects.create(nombre='Local de prueba', slug='local-de-prueba'),numero=902,activa=True)
         self.cuenta=Cuenta.objects.create(mesa=self.mesa)
-        categoria=Producto._meta.get_field('categoria').remote_field.model.objects.create(nombre='Cierre',activa=True)
+        categoria=Producto._meta.get_field('categoria').remote_field.model.objects.create(local=self.mesa.local,nombre='Cierre',activa=True)
         self.producto=Producto.objects.create(categoria=categoria,nombre='Producto',precio=3500,disponible=True)
         self.pedido=Pedido.objects.create(mesa=self.mesa,cuenta=self.cuenta,estado='entregado')
         DetallePedido.objects.create(pedido=self.pedido,producto=self.producto,nombre_producto='Producto',precio_unitario=3500,cantidad=1)

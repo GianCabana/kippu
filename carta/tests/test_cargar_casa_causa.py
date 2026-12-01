@@ -102,14 +102,21 @@ class CargarCasaCausaTests(TestCase):
         lomo.refresh_from_db()
         self.assertTrue(os.path.exists(lomo.imagen.path))
 
-    def test_desactiva_kippu_principal_si_esta_vacio(self):
+    def test_kippu_principal_vacio_ya_no_existe(self):
         salida = self.cargar()
 
+        self.assertFalse(Local.objects.filter(slug="kippu-principal").exists())
+        self.assertIn("Kippu Principal: no existe.", salida)
+
+    def test_desactiva_kippu_principal_si_esta_vacio(self):
+        Local.objects.create(nombre="Kippu Principal", slug="kippu-principal")
+
+        self.cargar()
+
         self.assertFalse(Local.objects.get(slug="kippu-principal").activo)
-        self.assertIn("Kippu Principal", salida)
 
     def test_no_desactiva_kippu_principal_si_tiene_mesas(self):
-        principal = Local.objects.get(slug="kippu-principal")
+        principal = Local.objects.create(nombre="Kippu Principal", slug="kippu-principal")
         Mesa.objects.create(local=principal, numero=1)
 
         salida = self.cargar()

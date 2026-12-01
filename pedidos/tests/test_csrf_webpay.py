@@ -2,14 +2,14 @@
 from unittest.mock import patch
 from django.test import TestCase, Client
 from django.urls import reverse
-from mesas.models import Mesa
+from mesas.models import Local, Mesa
 from ..models import Cuenta, IntentoWebpay
 from ..vistas_webpay import _url_resultado
 
 
 class CsrfWebpayTests(TestCase):
     def setUp(self):
-        mesa=Mesa.objects.create(numero=903,activa=True)
+        mesa=Mesa.objects.create(local=Local.objects.create(nombre='Local de prueba', slug='local-de-prueba'),numero=903,activa=True)
         cuenta=Cuenta.objects.create(mesa=mesa)
         self.intento=IntentoWebpay.objects.create(cuenta=cuenta,monto=3500,
             estado='iniciado',token='c'*64)

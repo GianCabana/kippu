@@ -29,7 +29,6 @@ class Categoria(models.Model):
         "mesas.Local",
         on_delete=models.PROTECT,
         related_name="categorias",
-        default=local_principal_pk,
     )
     nombre = models.CharField(max_length=100)
     activa = models.BooleanField(default=True)
