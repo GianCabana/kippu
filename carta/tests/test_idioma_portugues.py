@@ -31,7 +31,7 @@ class PaginasEnPortuguesTests(TestCase):
     def test_telefono_en_portugues_ve_la_carta_en_portugues(self):
         respuesta = self.carta(**PORTUGUES)
 
-        self.assertContains(respuesta, '<html lang="pt-BR">')
+        self.assertContains(respuesta, '<html lang="pt-BR"')
         self.assertEqual(respuesta["Content-Language"], "pt-br")
         self.assertContains(respuesta, "Boas-vindas ao")
         self.assertContains(respuesta, "Mesa 7")

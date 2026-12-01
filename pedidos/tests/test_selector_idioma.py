@@ -54,7 +54,7 @@ class SelectorDeIdiomaTests(TestCase):
         self.assertRedirects(salida, self.carta, fetch_redirect_response=False)
         self.assertEqual(self.client.cookies[settings.LANGUAGE_COOKIE_NAME].value, "en")
         respuesta = self.client.get(self.carta, **ESPANOL)
-        self.assertContains(respuesta, '<html lang="en">')
+        self.assertContains(respuesta, '<html lang="en"')
         self.assertContains(respuesta, "Welcome to")
 
     def test_elegir_espanol_manda_sobre_un_telefono_en_ingles(self):
@@ -62,7 +62,7 @@ class SelectorDeIdiomaTests(TestCase):
 
         respuesta = self.client.get(self.carta, **INGLES)
 
-        self.assertContains(respuesta, '<html lang="es-CL">')
+        self.assertContains(respuesta, '<html lang="es-CL"')
         self.assertContains(respuesta, "Bienvenido a")
 
     def test_un_idioma_que_no_existe_no_cambia_nada(self):

@@ -71,6 +71,16 @@
   --aji-claro: #c24a2d;
   --aji-suave: #f6e4dd;
   --oscuro: #050403;
+  /* Rellenos: rojo-ají de botones e insignias, y el relleno oscuro de botones invertidos
+     (barra del carrito, categoría elegida, idioma). En oscuro tienen valores propios. */
+  --aji-relleno: #a83a22;
+  --sobre-aji: #fbf7f0;
+  --relleno: #17140f;
+  --sobre-relleno: #fbf7f0;
+  --sombra: #17140f;
+  /* El logo conserva sus colores de marca en los dos modos. */
+  --logo-fondo: #a83a22;
+  --logo-tinta: #fbf7f0;
 
   --semaforo-verde: #6f8f5a;
   --semaforo-ambar: #c9a24a;
@@ -95,11 +105,59 @@
   --radio-ventana: 28px;
   --margen-ventana: 10px;
   --radio-foto: 20px; /* 28 − 8 de relleno: esquinas concéntricas */
-  --velo: color-mix(in srgb, var(--tinta) 46%, transparent);
+  --velo: color-mix(in srgb, var(--sombra) 46%, transparent);
   --alto-talon: 84px;
   --alto-talon-cerrado: 100px; /* con pedidos cerrados el aviso ocupa el talón */
   --muesca-talon: 9px;
 }
+
+/* Modo oscuro, solo en las páginas del cliente. El servidor marca <html> con tema-auto (sigue al
+   teléfono), tema-oscuro o tema-claro (lo eligió con el botón). La pantalla del ticket ya es oscura
+   y queda igual. Los dos bloques tienen los mismos valores: una prueba lo revisa. */
+.tema-oscuro body:not(.tk-pantalla) {
+  --papel: #151212;
+  --superficie: #231d1d;
+  --superficie-2: #2f2727;
+  --tinta: #ebe4da;
+  --texto: #d9d0c5;
+  --texto-2: #b0a59a;
+  --texto-3: #8c8079;
+  --linea: #776a67;
+  --linea-suave: #3a3131;
+  --aji: #ef6150;
+  --aji-suave: #361a18;
+  --aji-relleno: #bd3a2e;
+  --sobre-aji: #f2ebe2;
+  --relleno: #d6cec4;
+  --sobre-relleno: #151212;
+  --sombra: #000000;
+  --velo: color-mix(in srgb, var(--sombra) 60%, transparent);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  .tema-auto body:not(.tk-pantalla) {
+    --papel: #151212;
+    --superficie: #231d1d;
+    --superficie-2: #2f2727;
+    --tinta: #ebe4da;
+    --texto: #d9d0c5;
+    --texto-2: #b0a59a;
+    --texto-3: #8c8079;
+    --linea: #776a67;
+    --linea-suave: #3a3131;
+    --aji: #ef6150;
+    --aji-suave: #361a18;
+    --aji-relleno: #bd3a2e;
+    --sobre-aji: #f2ebe2;
+    --relleno: #d6cec4;
+    --sobre-relleno: #151212;
+    --sombra: #000000;
+    --velo: color-mix(in srgb, var(--sombra) 60%, transparent);
+    color-scheme: dark;
+  }
+}
+.tema-auto { color-scheme: light dark; }
+.tema-oscuro:has(body:not(.tk-pantalla)) { color-scheme: dark; }
 
 /* ---------- Base ---------- */
 
@@ -185,8 +243,8 @@ a {
   width: var(--logo-tamano);
   height: var(--logo-tamano);
   border-radius: calc(var(--logo-tamano) * 0.24);
-  background: var(--aji);
-  color: var(--papel);
+  background: var(--logo-fondo);
+  color: var(--logo-tinta);
   font-family: var(--kanji);
   font-size: calc(var(--logo-tamano) * 0.5);
   font-weight: 200;
@@ -281,8 +339,8 @@ a {
   padding: 12px 20px;
   border: 1px solid transparent;
   border-radius: var(--radio);
-  background: var(--aji);
-  color: var(--papel);
+  background: var(--aji-relleno);
+  color: var(--sobre-aji);
   font-family: var(--sans);
   font-size: 16px;
   font-weight: 600;
@@ -314,7 +372,8 @@ a {
   font-weight: 500;
 }
 .boton--oscuro {
-  background: var(--tinta);
+  background: var(--relleno);
+  color: var(--sobre-relleno);
 }
 
 /* ---------- Tarjetas ---------- */
@@ -1142,8 +1201,8 @@ p.tk__nombre {
   display: inline-flex;
   padding: 1px 7px;
   border-radius: 999px;
-  background: var(--aji);
-  color: var(--papel);
+  background: var(--aji-relleno);
+  color: var(--sobre-aji);
   font-family: var(--mono);
   font-size: 10.5px;
   font-weight: 500;
@@ -1171,8 +1230,8 @@ p.tk__nombre {
   padding: 0 12px 0 16px;
   border: 1px solid var(--linea);
   border-radius: 999px;
-  background: var(--tinta);
-  color: var(--papel);
+  background: var(--relleno);
+  color: var(--sobre-relleno);
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: .08em;
@@ -1202,7 +1261,7 @@ p.tk__nombre {
   border: 1px solid var(--linea);
   border-radius: var(--radio-tarjeta);
   background: var(--papel);
-  box-shadow: 0 12px 32px -8px color-mix(in srgb, var(--tinta) 22%, transparent);
+  box-shadow: 0 12px 32px -8px color-mix(in srgb, var(--sombra) 22%, transparent);
   animation: selector-idioma-abrir .15s ease-out;
 }
 @keyframes selector-idioma-abrir {
@@ -1253,4 +1312,36 @@ p.tk__nombre {
   gap: 8px 12px;
 }
 /* Sobre el fondo oscuro del comprobante. */
+/* Botón sol/luna: luna en claro (pasa a oscuro), sol en oscuro (pasa a claro). */
+.selector-tema {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.selector-tema:hover { background: var(--superficie); }
+.selector-tema:focus-visible { outline: 2px solid var(--aji); outline-offset: 2px; }
+.selector-tema svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.selector-tema__sol,
+.tema-oscuro .selector-tema__luna { display: none; }
+.tema-oscuro .selector-tema__sol { display: block; }
+@media (prefers-color-scheme: dark) {
+  .tema-auto .selector-tema__luna { display: none; }
+  .tema-auto .selector-tema__sol { display: block; }
+}
 .tk-pantalla .selector-idioma__actual { border-color: var(--papel); background: var(--papel); color: var(--tinta); }

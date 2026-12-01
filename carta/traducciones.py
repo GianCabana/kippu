@@ -14,6 +14,7 @@ from django.utils.translation.template import templatize  # noqa: F401 (se usa e
 PLANTILLAS = [
     "templates/base.html",
     "templates/fragmentos/selector_idioma.html",
+    "templates/fragmentos/selector_tema.html",
     "carta/templates/carta/lista.html",
     "carta/templates/carta/fragmentos/carrito.html",
     "carta/templates/carta/fragmentos/imagen_producto.html",
