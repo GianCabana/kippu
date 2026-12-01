@@ -52,7 +52,8 @@ class GrupoOpcionInline(admin.TabularInline):
 
 @admin.register(Categoria)
 class CategoriaAdmin(PorLocalAdmin):
-    list_display = ("nombre", "local", "activa")
+    list_display = ("nombre", "local", "orden", "activa")
+    list_editable = ("orden",)
     list_filter = (("local", SOLO_CON_DATOS), "activa")
     search_fields = ("nombre", "traducciones__nombre", "local__nombre")
     list_select_related = ("local",)

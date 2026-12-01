@@ -281,8 +281,12 @@ def sembrar_local(nombre, slug, cantidad_mesas, carta):
     local, _ = Local.objects.get_or_create(slug=slug, defaults={"nombre": nombre, "activo": True})
     for numero in range(1, cantidad_mesas + 1):
         Mesa.objects.get_or_create(local=local, numero=numero, defaults={"activa": True})
-    for nombre_categoria, productos in carta:
+    for posicion, (nombre_categoria, productos) in enumerate(carta, start=1):
         categoria, _ = Categoria.objects.get_or_create(local=local, nombre=nombre_categoria)
+        if categoria.orden == 0:
+            # De 10 en 10 para poder meter una categoría entre dos; un orden puesto en el admin no se pisa.
+            categoria.orden = posicion * 10
+            categoria.save(update_fields=["orden"])
         for nombre_producto, precio, disponible, mayoria_edad, grupos in productos:
             producto, _ = Producto.objects.get_or_create(
                 categoria=categoria,
