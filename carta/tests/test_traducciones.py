@@ -1,11 +1,13 @@
 """Tablas de traducción de la carta: una fila por objeto e idioma, y el español si falta."""
+import shutil
+import tempfile
 from io import StringIO
 
 from django.conf import settings
 from django.core.management import call_command
 from django.db import IntegrityError, connection
 from django.db.migrations.executor import MigrationExecutor
-from django.test import TestCase, TransactionTestCase
+from django.test import TestCase, TransactionTestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.utils import translation
@@ -97,6 +99,13 @@ class CartaSinConsultasPorPlatoTests(TestCase):
 
 
 class SemillaDeTraduccionesTests(TestCase):
+    def setUp(self):
+        media = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, media, ignore_errors=True)
+        ajuste = override_settings(MEDIA_ROOT=media)
+        ajuste.enable()
+        self.addCleanup(ajuste.disable)
+
     def cargar(self):
         call_command("cargar_casa_causa", stdout=StringIO())
 
