@@ -196,7 +196,9 @@ dialog { color: var(--texto); }
 /* Uno: tarjeta a todo el ancho. Varios: fila deslizable de borde a borde; en teléfono asoma la siguiente
    tarjeta y en PC caben dos sin deslizar. Sin barra: se desliza con el dedo o el touchpad. */
 .destacados { margin: 0 0 24px; }
-.destacados__lista { display: flex; gap: 12px; }
+/* relative: el texto oculto del precio tachado (.sr-only, absoluto) queda dentro de la fila y no
+   ensancha la página cuando su tarjeta está fuera de la pantalla. */
+.destacados__lista { position: relative; display: flex; gap: 12px; }
 .destacados--varios .destacados__lista { margin: 0 -16px; padding: 2px 16px 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: 16px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .destacados--varios .destacados__lista::-webkit-scrollbar { display: none; }
 @media (min-width: 721px) {
