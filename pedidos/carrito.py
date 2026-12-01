@@ -1,6 +1,7 @@
 from django.utils.translation import gettext
 
 from carta.idioma import traducir
+from carta.precios import precio_vigente
 from carta.models import GrupoOpcion, OpcionProducto, Producto
 
 
@@ -137,7 +138,7 @@ class Carrito:
         productos = Producto.objects.filter(
             pk__in=self.productos.keys(),
             categoria__local=self.mesa.local,
-        ).select_related("categoria", "categoria__local").prefetch_related("traducciones")
+        ).select_related("categoria", "categoria__local").prefetch_related("traducciones", "dias_destacado")
 
         ids_validos = {str(producto.pk) for producto in productos}
         ids_invalidos = set(self.productos) - ids_validos
@@ -167,9 +168,9 @@ class Carrito:
                 cambiado = True
                 continue
 
-            precio_unitario = producto.precio + sum(
-                opcion.precio_extra for opcion in opciones
-            )
+            extras = sum(opcion.precio_extra for opcion in opciones)
+            precio_unitario = precio_vigente(producto) + extras
+            precio_original = producto.precio + extras
             subtotal = precio_unitario * cantidad
             total += subtotal
             detalle.append({
@@ -178,6 +179,7 @@ class Carrito:
                 "opciones": opciones,
                 "opcion_ids": [opcion.pk for opcion in opciones],
                 "precio_unitario": precio_unitario,
+                "precio_original": precio_original if precio_original != precio_unitario else None,
                 "subtotal": subtotal,
                 "en_tope": cantidad >= self.MAXIMO_POR_PRODUCTO,
                 "tope": self.MAXIMO_POR_PRODUCTO,

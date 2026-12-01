@@ -16,6 +16,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext, gettext_lazy, gettext_noop
 from carta.models import Producto
+from carta.precios import precio_vigente
 from mesas.models import Mesa
 from .carrito import Carrito, ErrorOpciones
 from .models import Cuenta, Pedido, DetallePedido, Pago, IntentoWebpay
@@ -93,7 +94,7 @@ def opciones_detalle_vigentes(detalle):
         return False
     if snapshot_opciones(opciones) != guardadas:
         return False
-    precio_actual = detalle.producto.precio + sum(
+    precio_actual = precio_vigente(detalle.producto) + sum(
         opcion.precio_extra for opcion in opciones
     )
     return precio_actual == detalle.precio_unitario
@@ -114,6 +115,10 @@ def detalle_pedido(pedido):
             linea['requiere_mayoria_edad'] = True
         if d.opciones:
             linea['opciones'] = d.opciones
+        # Solo con descuento: los comprobantes anteriores no cambian.
+        if d.precio_original is not None:
+            linea['precio_original'] = format(d.precio_original, '.2f')
+            linea['subtotal_original'] = format(d.subtotal_original, '.2f')
         lineas.append(linea)
     return lineas, total
 
@@ -192,6 +197,24 @@ def crear_intento_cliente(request, codigo, return_url):
     return _abrir_transaccion(intento, return_url)
 
 
+def exigir_subtotal_visto(request, subtotal):
+    """Si el precio cambió entre que el cliente vio su carrito y pagó (por ejemplo, terminó el menú
+    del día a medianoche), no se crea el pedido: el cliente revisa el carrito y vuelve a confirmar.
+
+    El monto del formulario solo se compara; lo que se cobra siempre es el subtotal del servidor.
+    """
+    visto = request.POST.get('subtotal_visto')
+    if visto is None:
+        return
+    try:
+        visto = Decimal(visto)
+    except (InvalidOperation, ValueError):
+        visto = None
+    # NaN, sNaN o infinito no son un monto: compararlos con sNaN lanzaría una excepción.
+    if visto is None or not visto.is_finite() or visto != subtotal:
+        raise ErrorPago(gettext('El precio de un producto cambió. Revisa tu carrito y vuelve a confirmar.'))
+
+
 def preparar_pedido(request, mesa, carrito, clave, pedido):
     """Validaciones comunes a Webpay y al pago en caja. Requiere la mesa bloqueada."""
     # Un borrador descartado al cerrar no debe impedir empezar una visita nueva.
@@ -205,7 +228,7 @@ def preparar_pedido(request, mesa, carrito, clave, pedido):
         raise ErrorPago(gettext('Tu carrito está vacío.'))
     productos = list(Producto.objects.filter(pk__in=carrito.productos,
         disponible=True, categoria__activa=True,
-        categoria__local=mesa.local).order_by('pk'))
+        categoria__local=mesa.local).prefetch_related('dias_destacado').order_by('pk'))
     if len(productos) != len(carrito.productos):
         raise ErrorPago(gettext('Un producto ya no está disponible. Revisa tu carrito.'))
     requiere_mayoria_edad = any(
@@ -233,17 +256,19 @@ def preparar_pedido(request, mesa, carrito, clave, pedido):
             )
         except ErrorOpciones as exc:
             raise ErrorPago(str(exc))
-        precio_unitario = producto.precio + sum(
-            opcion.precio_extra for opcion in opciones
-        )
+        extras = sum(opcion.precio_extra for opcion in opciones)
+        precio_unitario = precio_vigente(producto) + extras
+        precio_original = producto.precio + extras
         opciones_guardadas = snapshot_opciones(opciones)
         configuracion[producto.pk] = {
             'precio_unitario': precio_unitario,
+            'precio_original': precio_original if precio_original != precio_unitario else None,
             'opciones': opciones_guardadas,
         }
         subtotal += precio_unitario * cantidad
     if subtotal <= 0 or subtotal != subtotal.to_integral_value():
         raise ErrorPago('El total debe ser positivo y estar expresado en pesos enteros.')
+    exigir_subtotal_visto(request, subtotal)
     propina = calcular_propina(subtotal, request.POST.get('propina'))
     nombre = limpiar_nombre(request.POST.get('nombre'))
     cuenta, _ = Cuenta.objects.get_or_create(mesa=mesa, estado=Cuenta.Estado.ABIERTA)
@@ -263,6 +288,7 @@ def preparar_pedido(request, mesa, carrito, clave, pedido):
         DetallePedido.objects.bulk_create([DetallePedido(pedido=pedido, producto=p,
             nombre_producto=p.nombre,
             precio_unitario=configuracion[p.pk]['precio_unitario'],
+            precio_original=configuracion[p.pk]['precio_original'],
             cantidad=carrito.productos[str(p.pk)],
             requiere_mayoria_edad=p.requiere_mayoria_edad,
             opciones=configuracion[p.pk]['opciones'])

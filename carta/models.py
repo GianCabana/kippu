@@ -103,12 +103,27 @@ class DiaDestacado(models.Model):
         SABADO = 5, _("Sábado")
         DOMINGO = 6, _("Domingo")
 
+    class Descuento(models.IntegerChoices):
+        NINGUNO = 0, "Sin descuento"
+        VEINTICINCO = 25, "25 %"
+        CINCUENTA = 50, "50 %"
+        SETENTA_Y_CINCO = 75, "75 %"
+
     producto = models.ForeignKey(
         Producto,
         on_delete=models.CASCADE,
         related_name="dias_destacado",
     )
     dia = models.PositiveSmallIntegerField("día", choices=Dia.choices)
+    descuento = models.PositiveSmallIntegerField(
+        choices=Descuento.choices,
+        default=Descuento.NINGUNO,
+        help_text="Solo sobre el precio base, no sobre los extras de las opciones.",
+    )
+    activo = models.BooleanField(
+        default=True,
+        help_text="Desmárcalo para que ese día no salga destacado ni con descuento, sin borrarlo.",
+    )
 
     class Meta:
         verbose_name = "día destacado"
@@ -122,6 +137,10 @@ class DiaDestacado(models.Model):
             models.CheckConstraint(
                 condition=models.Q(dia__lte=6),
                 name="carta_destacado_dia_valido",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(descuento__in=[0, 25, 50, 75]),
+                name="carta_destacado_descuento_valido",
             ),
         ]
 

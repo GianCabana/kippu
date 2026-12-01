@@ -26,7 +26,7 @@ class DestacadoDelDiaTests(TestCase):
         DiaDestacado.objects.create(producto=self.seco, dia=DiaDestacado.Dia.MARTES)
 
     def carta(self, dia):
-        with patch("carta.views.timezone.localdate", return_value=dia):
+        with patch("carta.precios.timezone.localdate", return_value=dia):
             return self.client.get(reverse("carta:por_mesa", args=[self.mesa.codigo]))
 
     def test_muestra_el_destacado_del_dia(self):

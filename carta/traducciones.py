@@ -17,6 +17,7 @@ PLANTILLAS = [
     "carta/templates/carta/lista.html",
     "carta/templates/carta/fragmentos/carrito.html",
     "carta/templates/carta/fragmentos/imagen_producto.html",
+    "carta/templates/carta/fragmentos/precio_original.html",
     "pedidos/templates/pedidos/mis_pedidos.html",
     "pedidos/templates/pedidos/fragmentos/linea_tiempo.html",
     "pedidos/templates/pedidos/fragmentos/sello_pedido.html",

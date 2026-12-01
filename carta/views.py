@@ -1,5 +1,4 @@
 from django.shortcuts import get_object_or_404, render
-from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.db.models import Prefetch
 
@@ -10,6 +9,7 @@ from pedidos.presencial import vencer_por_cobrar
 from pedidos.pagos import calcular_propina, nombre_recordado, sincronizar_carrito
 
 from .models import DiaDestacado, GrupoOpcion, OpcionProducto, Producto
+from .precios import dia_de_hoy
 
 
 @never_cache
@@ -20,8 +20,7 @@ def lista_carta(request, codigo=None):
     total_carrito = 0
     requiere_mayoria_edad = False
     productos = Producto.objects.none()
-    # Lunes = 0, en la hora de Chile (TIME_ZONE): el destacado cambia a medianoche del local.
-    hoy = timezone.localdate().weekday()
+    hoy = dia_de_hoy()
     destacados_hoy = []
 
     if codigo is not None:
@@ -63,12 +62,13 @@ def lista_carta(request, codigo=None):
                 Prefetch("grupos_opciones", queryset=grupos_opciones),
                 "traducciones",
                 "categoria__traducciones",
+                "dias_destacado",
             )
             .order_by("categoria__nombre", "categoria_id", "nombre")
         )
         # Solo productos que ya están en la carta: la ficha de detalle se reutiliza.
         destacados_hoy = list(
-            productos.filter(dias_destacado__dia=hoy).distinct().order_by("nombre")
+            productos.filter(dias_destacado__dia=hoy, dias_destacado__activo=True).distinct().order_by("nombre")
         )
 
     propina_10 = calcular_propina(total_carrito, "10")

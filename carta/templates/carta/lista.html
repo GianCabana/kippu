@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static i18n idioma %}
+{% load static i18n idioma precios %}
 {% block titulo %}{% if mesa %}{{ mesa.local.nombre }} · {% endif %}{% translate "Carta" %} · Kippu{% endblock %}
 {% block encabezado %}{% endblock %}
 {% block mensajes %}{% endblock %}
@@ -85,13 +85,13 @@
         <section class="destacados" aria-labelledby="destacados-titulo" x-show="!busqueda">
             <div class="destacados__cabecera"><p class="etiqueta">{{ dia_hoy }}</p><h2 id="destacados-titulo">{% translate "Destacado de hoy" %}</h2></div>
             <div class="destacados__lista">
-                {% for producto in destacados_hoy %}
+                {% for producto in destacados_hoy %}{% with precio=producto|precio_hoy descuento=producto|descuento_hoy %}
                 <button class="destacado" type="button" data-abrir-detalle="detalle-{{ producto.pk }}" aria-haspopup="dialog" aria-label="{% blocktranslate with nombre=producto|traducido:"nombre" %}Ver {{ nombre }}, destacado de hoy{% endblocktranslate %}">
                     <span class="destacado__foto{% if not producto.imagen %} destacado__foto--vacia{% endif %}">{% if producto.imagen %}<img src="{{ producto.imagen.url }}" alt="" loading="lazy" decoding="async">{% endif %}</span>
                     <span class="destacado__nombre">{{ producto|traducido:"nombre" }}</span>
-                    <span class="destacado__precio cifra" data-pesos="{{ producto.precio|floatformat:'0u' }}">${{ producto.precio|floatformat:"0g" }}</span>
+                    <span class="destacado__precio cifra">{% if descuento %}{% include "carta/fragmentos/precio_original.html" with original=producto.precio %} {% endif %}<span data-pesos="{{ precio|floatformat:'0u' }}">${{ precio|floatformat:"0g" }}</span>{% if descuento %} <span class="insignia-descuento">−{{ descuento }} %</span>{% endif %}</span>
                 </button>
-                {% endfor %}
+                {% endwith %}{% endfor %}
             </div>
         </section>
         {% endif %}
@@ -112,7 +112,7 @@
             <section class="categoria-seccion" id="categoria-{{ forloop.counter }}" aria-labelledby="categoria-titulo-{{ forloop.counter }}">
                 <div class="categoria-cabecera"><h2 id="categoria-titulo-{{ forloop.counter }}">{{ grupo.grouper|traducido:"nombre" }}</h2></div>
                 <div class="productos">
-                    {% for producto in grupo.list %}{% with grupos_producto=producto.grupos_opciones.all recibe=mesa.local.recibe_pedidos nombre=producto|traducido:"nombre" descripcion=producto|traducido:"descripcion" %}
+                    {% for producto in grupo.list %}{% with grupos_producto=producto.grupos_opciones.all recibe=mesa.local.recibe_pedidos nombre=producto|traducido:"nombre" descripcion=producto|traducido:"descripcion" precio=producto|precio_hoy descuento=producto|descuento_hoy %}
                         <article class="producto" data-producto="{{ producto.pk }}" data-busqueda="{{ producto.nombre }} {{ nombre }} {{ producto.descripcion|default:'' }} {{ descripcion }} {{ grupo.grouper.nombre }} {{ grupo.grouper|traducido:"nombre" }} {% if producto.requiere_mayoria_edad %}+18 alcohol mayor edad adults{% endif %}">
                             <div class="producto__mini{% if not producto.imagen %} producto__mini--vacia{% endif %}">
                                 {% if producto.imagen %}<img src="{{ producto.imagen.url }}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('producto__mini--vacia')">{% endif %}
@@ -122,7 +122,7 @@
                                 <h3 class="producto__nombre"><button class="producto__abrir" type="button" data-abrir-detalle="detalle-{{ producto.pk }}" aria-haspopup="dialog" aria-label="{% blocktranslate %}Ver detalle de {{ nombre }}{% endblocktranslate %}">{{ nombre }}</button>{% if producto.requiere_mayoria_edad %} <span class="insignia-18" aria-label="{% translate "Producto para mayores de 18 años" %}">+18</span>{% endif %}</h3>
                                 {% if descripcion %}<p class="producto__descripcion">{{ descripcion }}</p>{% endif %}
                                 {% if producto.requiere_mayoria_edad %}<p class="aviso-18">{% translate "Venta exclusiva para mayores de 18 años." %}</p>{% endif %}
-                                <p class="precio producto__precio"><span data-pesos="{{ producto.precio|floatformat:'0u' }}" data-precio-base="{{ producto.precio|floatformat:'0u' }}">${{ producto.precio|floatformat:"0g" }}</span>{% if recibe and grupos_producto %}<span class="producto__opciones-pista">{% translate "Con opciones" %}</span>{% endif %}</p>
+                                <p class="precio producto__precio">{% if descuento %}{% include "carta/fragmentos/precio_original.html" with original=producto.precio %} {% endif %}<span data-pesos="{{ precio|floatformat:'0u' }}" data-precio-base="{{ precio|floatformat:'0u' }}">${{ precio|floatformat:"0g" }}</span>{% if descuento %} <span class="insignia-descuento">−{{ descuento }} %</span>{% endif %}{% if recibe and grupos_producto %}<span class="producto__opciones-pista">{% translate "Con opciones" %}</span>{% endif %}</p>
                             </div>
                             {% if recibe %}
                                 {% if grupos_producto %}
@@ -141,7 +141,7 @@
                                     <div class="detalle__cuerpo">
                                         <div class="detalle__cabeza">
                                             <h2 id="detalle-titulo-{{ producto.pk }}">{{ nombre }}{% if producto.requiere_mayoria_edad %} <span class="insignia-18" aria-label="{% translate "Producto para mayores de 18 años" %}">+18</span>{% endif %}</h2>
-                                            <span class="precio" data-pesos="{{ producto.precio|floatformat:'0u' }}">${{ producto.precio|floatformat:"0g" }}</span>
+                                            <span class="precio">{% if descuento %}{% include "carta/fragmentos/precio_original.html" with original=producto.precio %} {% endif %}<span data-pesos="{{ precio|floatformat:'0u' }}">${{ precio|floatformat:"0g" }}</span></span>
                                         </div>
                                         {% if descripcion %}<p class="detalle__descripcion">{{ descripcion }}</p>{% endif %}
                                         {% if producto.requiere_mayoria_edad %}<p class="aviso-18">{% translate "Venta exclusiva para mayores de 18 años." %}</p>{% endif %}
@@ -167,12 +167,12 @@
                                         {% if grupos_producto %}
                                             <form id="form-producto-{{ producto.pk }}" method="post" action="{% url 'pedidos:agregar' codigo=mesa.codigo producto_id=producto.pk %}" data-carrito-form hx-post="{% url 'pedidos:agregar' codigo=mesa.codigo producto_id=producto.pk %}" hx-target="#carrito-datos" hx-swap="innerHTML" hx-sync="#carta-app:drop">
                                                 {% csrf_token %}
-                                                <button class="boton boton--bloque" :disabled="ocupado || pagando || !!error" id="agregar-{{ producto.pk }}" type="submit" aria-label="{% blocktranslate %}Agregar {{ nombre }} al carrito{% endblocktranslate %}">{% translate "Agregar" %} <span class="cifra" data-pesos="{{ producto.precio|floatformat:'0u' }}" data-precio-base="{{ producto.precio|floatformat:'0u' }}">${{ producto.precio|floatformat:"0g" }}</span></button>
+                                                <button class="boton boton--bloque" :disabled="ocupado || pagando || !!error" id="agregar-{{ producto.pk }}" type="submit" aria-label="{% blocktranslate %}Agregar {{ nombre }} al carrito{% endblocktranslate %}">{% translate "Agregar" %} <span class="cifra" data-pesos="{{ precio|floatformat:'0u' }}" data-precio-base="{{ precio|floatformat:'0u' }}">${{ precio|floatformat:"0g" }}</span></button>
                                             </form>
                                         {% else %}
                                             <form id="form-detalle-{{ producto.pk }}" method="post" action="{% url 'pedidos:agregar' codigo=mesa.codigo producto_id=producto.pk %}" data-carrito-form hx-post="{% url 'pedidos:agregar' codigo=mesa.codigo producto_id=producto.pk %}" hx-target="#carrito-datos" hx-swap="innerHTML" hx-sync="#carta-app:drop">
                                                 {% csrf_token %}
-                                                <button class="boton boton--bloque" :disabled="ocupado || pagando || !!error" id="agregar-detalle-{{ producto.pk }}" type="submit" aria-label="{% blocktranslate %}Agregar {{ nombre }} al carrito{% endblocktranslate %}">{% translate "Agregar" %} <span class="cifra" data-pesos="{{ producto.precio|floatformat:'0u' }}">${{ producto.precio|floatformat:"0g" }}</span></button>
+                                                <button class="boton boton--bloque" :disabled="ocupado || pagando || !!error" id="agregar-detalle-{{ producto.pk }}" type="submit" aria-label="{% blocktranslate %}Agregar {{ nombre }} al carrito{% endblocktranslate %}">{% translate "Agregar" %} <span class="cifra" data-pesos="{{ precio|floatformat:'0u' }}">${{ precio|floatformat:"0g" }}</span></button>
                                             </form>
                                         {% endif %}
                                     {% else %}

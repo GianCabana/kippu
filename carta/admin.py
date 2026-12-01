@@ -31,7 +31,7 @@ class OpcionProductoTraduccionInline(TraduccionInline):
 class DiaDestacadoInline(admin.TabularInline):
     model = DiaDestacado
     extra = 0
-    fields = ("dia",)
+    fields = ("dia", "descuento", "activo")
     verbose_name = "día en que sale destacado"
     verbose_name_plural = "Destacado del día (sale arriba de la carta esos días)"
 

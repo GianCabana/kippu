@@ -30,7 +30,7 @@
     {% for item in intento.detalle %}
     <div class="tk__linea">
         <span>{{ item.cantidad }} × {{ item.nombre }}{% if item.requiere_mayoria_edad %} <span class="insignia-18" aria-label="{% translate "Producto para mayores de 18 años" %}">+18</span>{% endif %}{% if item.opciones %}<span class="tk__op">{% for opcion in item.opciones %}{{ opcion.grupo }}: {{ opcion.nombre }}{% if opcion.precio_extra != '0.00' %} (+${{ opcion.precio_extra|floatformat:"0g" }}){% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}</span>{% endif %}<span class="tk__op">{% blocktranslate with numero=item.pedido %}Pedido #{{ numero }}{% endblocktranslate %}</span></span>
-        <span class="cifra" data-pesos="{{ item.subtotal }}">${{ item.subtotal|floatformat:"0g" }}</span>
+        <span>{% if item.subtotal_original %}{% include "carta/fragmentos/precio_original.html" with original=item.subtotal_original %} {% endif %}<span class="cifra" data-pesos="{{ item.subtotal }}">${{ item.subtotal|floatformat:"0g" }}</span></span>
     </div>
     {% endfor %}
     <div class="tk__corte"></div>

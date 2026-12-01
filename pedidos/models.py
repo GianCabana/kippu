@@ -48,6 +48,8 @@ class DetallePedido(models.Model):
     producto = models.ForeignKey('carta.Producto', on_delete=models.PROTECT, related_name='detalles_pedido')
     nombre_producto = models.CharField(max_length=255)
     precio_unitario = models.DecimalField(max_digits=12, decimal_places=2)
+    # Precio sin el descuento del menú del día, para mostrarlo tachado. Vacío si no hubo descuento.
+    precio_original = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
     cantidad = models.PositiveIntegerField()
     requiere_mayoria_edad = models.BooleanField(default=False)
     opciones = models.JSONField(default=list, blank=True)
@@ -55,6 +57,10 @@ class DetallePedido(models.Model):
     @property
     def subtotal(self):
         return self.precio_unitario * self.cantidad
+
+    @property
+    def subtotal_original(self):
+        return None if self.precio_original is None else self.precio_original * self.cantidad
 
     def __str__(self):
         return f'{self.cantidad} × {self.nombre_producto}'
