@@ -800,3 +800,9 @@ msgstr "Webpay has not confirmed a final result yet. Check before trying again."
 
 msgid "Está tardando un poco más de lo habitual."
 msgstr "It is taking a little longer than usual."
+
+msgid "Precio normal:"
+msgstr "Regular price:"
+
+msgid "El precio de un producto cambió. Revisa tu carrito y vuelve a confirmar."
+msgstr "The price of a product changed. Check your cart and confirm again."

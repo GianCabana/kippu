@@ -18,7 +18,7 @@
                                 <div class="carrito-item__info">
                                     <h3>{{ nombre }}{% if item.producto.requiere_mayoria_edad %} <span class="insignia-18" aria-label="{% translate "Producto para mayores de 18 años" %}">+18</span>{% endif %}</h3>
                                     {% if item.opciones %}<ul class="opciones-elegidas">{% for opcion in item.opciones %}<li>{{ opcion.grupo|traducido:"nombre" }}: <strong>{{ opcion|traducido:"nombre" }}</strong>{% if opcion.precio_extra %} (+${{ opcion.precio_extra|floatformat:"0g" }}){% endif %}</li>{% endfor %}</ul>{% endif %}
-                                    <p class="precio-unitario"><span class="cifra" data-pesos="{{ item.precio_unitario|floatformat:'0u' }}">${{ item.precio_unitario|floatformat:"0g" }}</span> {% translate "por unidad" %}</p>
+                                    <p class="precio-unitario">{% if item.precio_original %}{% include "carta/fragmentos/precio_original.html" with original=item.precio_original %} {% endif %}<span class="cifra" data-pesos="{{ item.precio_unitario|floatformat:'0u' }}">${{ item.precio_unitario|floatformat:"0g" }}</span> {% translate "por unidad" %}</p>
                                     <div class="control-cantidad" role="group" aria-label="{% blocktranslate %}Cantidad de {{ nombre }}{% endblocktranslate %}">
                                         <form method="post" action="{% url 'pedidos:quitar' codigo=mesa.codigo producto_id=item.producto.pk %}" data-carrito-form hx-post="{% url 'pedidos:quitar' codigo=mesa.codigo producto_id=item.producto.pk %}" hx-target="#carrito-datos" hx-swap="innerHTML" hx-sync="#carta-app:drop">
                                             {% csrf_token %}
@@ -58,6 +58,7 @@
                         {% if mesa.local.recibe_pedidos %}
                         {% with e=mesa.local|espera_en_local:cantidad_carrito %}{% if e.alta_demanda %}<p class="aviso-demanda" role="status"><strong>{% translate "Hay muchos pedidos en cocina." %}</strong> {% blocktranslate with minimo=e.minimo maximo=e.maximo %}Si pagas ahora, tu pedido podría tardar unos {{ minimo }}–{{ maximo }} minutos.{% endblocktranslate %}</p>{% endif %}{% endwith %}
                         <form method="post" action="{% url 'pedidos:webpay_cliente' codigo=mesa.codigo %}" id="enviar-pedido" hx-boost="false" x-data="{ enCaja: false }" @submit="iniciarPago($event)">
+                            <input type="hidden" name="subtotal_visto" value="{{ total_carrito|floatformat:'0u' }}">
                             {% csrf_token %}
                             {% if requiere_mayoria_edad %}
                                 <fieldset class="mayoria-opciones">

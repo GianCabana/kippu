@@ -25,7 +25,7 @@
     {% for detalle in pedido.detalles.all %}
     <div class="tk__linea">
         <span>{{ detalle.cantidad }} × {% if detalle.producto %}{{ detalle.producto|traducido:"nombre" }}{% else %}{{ detalle.nombre_producto }}{% endif %}{% if detalle.requiere_mayoria_edad %} <span class="insignia-18" aria-label="{% translate "Producto para mayores de 18 años" %}">+18</span>{% endif %}{% if detalle.opciones %}<span class="tk__op">{% for opcion in detalle.opciones %}{{ opcion.nombre }}{% if not forloop.last %} · {% endif %}{% endfor %}</span>{% endif %}</span>
-        <span class="cifra">${{ detalle.subtotal|floatformat:"0g" }}</span>
+        <span>{% if detalle.subtotal_original %}{% include "carta/fragmentos/precio_original.html" with original=detalle.subtotal_original %} {% endif %}<span class="cifra">${{ detalle.subtotal|floatformat:"0g" }}</span></span>
     </div>
     {% endfor %}
     {% with d=pedido.subtotal_productos|iva_incluido %}<div class="tk__linea tk__linea--suave tk__linea--iva"><span>{% translate "Neto" %}</span><span class="cifra">${{ d.neto|floatformat:"0g" }}</span></div>
@@ -49,7 +49,7 @@
 <article class="tk tk--corto">
     <div class="tk__cabeza"><span class="cifra">#{{ pedido.pk }} · {{ pedido.creado|date:"H:i" }}{% if pedido.nombre %} · <span class="tk__nombre">{{ pedido.nombre }}</span>{% endif %}</span><span id="sello-{{ pedido.pk }}">{% include "pedidos/fragmentos/sello_pedido.html" %}</span></div>
     {% for detalle in pedido.detalles.all %}
-    <div class="tk__linea"><span>{{ detalle.cantidad }} × {% if detalle.producto %}{{ detalle.producto|traducido:"nombre" }}{% else %}{{ detalle.nombre_producto }}{% endif %}</span><span class="cifra">${{ detalle.subtotal|floatformat:"0g" }}</span></div>
+    <div class="tk__linea"><span>{{ detalle.cantidad }} × {% if detalle.producto %}{{ detalle.producto|traducido:"nombre" }}{% else %}{{ detalle.nombre_producto }}{% endif %}</span><span>{% if detalle.subtotal_original %}{% include "carta/fragmentos/precio_original.html" with original=detalle.subtotal_original %} {% endif %}<span class="cifra">${{ detalle.subtotal|floatformat:"0g" }}</span></span></div>
     {% endfor %}
     <div class="tk__total tk__total--chico"><span>{% if pedido.pago %}{% translate "Total pagado" %}{% else %}{% translate "Total" %}{% endif %}</span><span class="cifra">${{ pedido.total_con_propina|floatformat:"0g" }}</span></div>
 </article>
