@@ -64,7 +64,7 @@ def lista_carta(request, codigo=None):
                 "categoria__traducciones",
                 "dias_destacado",
             )
-            .order_by("categoria__nombre", "categoria_id", "nombre")
+            .order_by("categoria__orden", "categoria__nombre", "categoria_id", "nombre")
         )
         # Solo productos que ya están en la carta: la ficha de detalle se reutiliza.
         destacados_hoy = list(

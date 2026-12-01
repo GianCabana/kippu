@@ -124,6 +124,23 @@ class CargarCasaCausaTests(TestCase):
         self.assertTrue(Local.objects.get(slug="kippu-principal").activo)
         self.assertIn("no se desactiva", salida)
 
+    def test_ordena_las_categorias_de_10_en_10_como_su_lista(self):
+        self.cargar()
+
+        local = Local.objects.get(slug="la-casa-causa")
+        self.assertEqual(
+            list(local.categorias.values_list("nombre", "orden")),
+            [("Piqueos", 10), ("Entradas y ceviches", 20), ("Fondos", 30), ("Postres", 40), ("Barra", 50)],
+        )
+
+    def test_no_pisa_el_orden_puesto_en_el_admin(self):
+        self.cargar()
+        Categoria.objects.filter(nombre="Barra").update(orden=1)
+
+        self.cargar()
+
+        self.assertEqual(Categoria.objects.get(nombre="Barra").orden, 1)
+
     def test_no_pisa_cambios_hechos_en_el_admin(self):
         self.cargar()
         Producto.objects.filter(nombre="Cau cau").update(precio=9990, disponible=False)

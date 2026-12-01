@@ -32,11 +32,15 @@ class Categoria(models.Model):
     )
     nombre = models.CharField(max_length=100)
     activa = models.BooleanField(default=True)
+    orden = models.PositiveSmallIntegerField(
+        default=0,
+        help_text="Las categorías con número menor salen primero en la carta; si empatan, por nombre.",
+    )
 
     class Meta:
         verbose_name = "categoría"
         verbose_name_plural = "categorías"
-        ordering = ["local__nombre", "nombre"]
+        ordering = ["local__nombre", "orden", "nombre"]
         constraints = [
             models.UniqueConstraint(
                 fields=["local", "nombre"],
