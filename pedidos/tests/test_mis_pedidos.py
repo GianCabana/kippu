@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.test import Client, TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -172,9 +174,10 @@ class VisitaActualTests(MisPedidosBase):
         self.cerrar_visita()
         self.cuenta = Cuenta.objects.create(mesa=self.mesa)
 
-    def test_con_la_mesa_cerrada_no_se_ven_los_pedidos(self):
+    def test_con_la_mesa_cerrada_hace_mas_de_5_horas_no_se_ven_los_pedidos(self):
         pedido = self.crear_pedido('entregado')
-        self.cerrar_visita()
+        Cuenta.objects.filter(pk=self.cuenta.pk).update(estado=Cuenta.Estado.CERRADA,
+                                                        cerrada=timezone.now() - timedelta(hours=5, minutes=1))
         r = self.client.get(self.url)
         self.assertNotContains(r, f'#{pedido.pk} · ')
         self.assertContains(r, 'Aún no tienes pedidos en esta visita.')

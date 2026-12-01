@@ -10,6 +10,8 @@ from django.db import transaction
 from .models import Cuenta, DetallePedido, Pedido, IntentoWebpay, Pago
 from .pagos import ESTADOS_ACTIVOS, intento_activo, sincronizar_carrito, renovar_carrito, cliente_clave
 from django.db.models import Q
+from django.utils import timezone
+from datetime import timedelta
 
 from carta.models import Producto
 from mesas.models import Local, Mesa
@@ -17,7 +19,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.shortcuts import render
 
 from .carrito import Carrito, ErrorOpciones
-from .cierre import revisar_cierre, cerrar_cuenta
+from .cierre import cerrar_cuenta, cerrar_cuentas_del_local, revisar_cierre
 from .presencial import vencer_por_cobrar
 from .recuento import leer_fecha, recuento_del_dia
 from .personal import con_local
@@ -287,6 +289,8 @@ def marcar_entregado(request, pedido_id):
 ESTADOS_FINALES = {Pedido.Estado.ENTREGADO, Pedido.Estado.CANCELADO}
 # Respuesta que HTMX entiende como "deja de consultar".
 DETENER_CONSULTA = 286
+# Tras cerrar la mesa, el cliente sigue viendo su comprobante en Mis pedidos durante este tiempo.
+VISITA_CERRADA_VISIBLE = timedelta(hours=5)
 
 
 def _mesa_del_cliente(codigo):
@@ -304,6 +308,30 @@ def _pedidos_del_navegador(request, mesa):
     )
 
 
+def _pedidos_para_mostrar(request, mesa):
+    """Solo para mostrar: la visita abierta o, si el navegador no tiene pedidos ahí, su última visita
+    cerrada hace menos de VISITA_CERRADA_VISIBLE (para volver a ver el comprobante). Nunca para actuar."""
+    abiertos = _pedidos_del_navegador(request, mesa)
+    if abiertos.exists():
+        return abiertos, False
+    pedidos_sesion = request.session.get(f"pedidos_{mesa.codigo}", [])
+    ultimo = (
+        Pedido.objects.filter(Q(pk__in=pedidos_sesion) | Q(cliente_clave=cliente_clave(request)),
+                              mesa=mesa, cuenta__estado=Cuenta.Estado.CERRADA,
+                              cuenta__cerrada__gte=timezone.now() - VISITA_CERRADA_VISIBLE)
+        .order_by("-cuenta__cerrada", "-pk").first()
+    )
+    if ultimo is None:
+        return abiertos, False
+    cerrados = (
+        Pedido.objects.filter(Q(pk__in=pedidos_sesion) | Q(cliente_clave=cliente_clave(request)),
+                              cuenta_id=ultimo.cuenta_id)
+        .select_related("pago")
+        .order_by("-creado", "-pk")
+    )
+    return cerrados, True
+
+
 def _sin_anulados_viejos(pedidos):
     """Un anulado sin pago no deja registro de dinero: solo se muestra si es el pedido más reciente."""
     return [pedido for i, pedido in enumerate(pedidos)
@@ -319,8 +347,8 @@ def mis_pedidos(request, codigo):
     mesa = _mesa_del_cliente(codigo)
     vencer_por_cobrar(mesa)
     sincronizar_carrito(request, mesa)
-    pedidos = _sin_anulados_viejos(
-        _pedidos_del_navegador(request, mesa).prefetch_related("detalles__producto__traducciones", "intentos_webpay"))
+    pedidos, visita_cerrada = _pedidos_para_mostrar(request, mesa)
+    pedidos = _sin_anulados_viejos(pedidos.prefetch_related("detalles__producto__traducciones", "intentos_webpay"))
 
     from .vistas_webpay import _url_resultado
     for pedido in pedidos:
@@ -334,8 +362,9 @@ def mis_pedidos(request, codigo):
         {
             "mesa": mesa,
             "pedidos": pedidos,
-            "consultar_estado": _hay_pedidos_activos(pedidos),
-            "ya_pidio": any(_es_pedido_real(pedido) for pedido in pedidos),
+            "visita_cerrada": visita_cerrada,
+            "consultar_estado": not visita_cerrada and _hay_pedidos_activos(pedidos),
+            "ya_pidio": not visita_cerrada and any(_es_pedido_real(pedido) for pedido in pedidos),
         },
     )
 
@@ -352,8 +381,9 @@ def estado_mis_pedidos(request, codigo):
     mesa = _mesa_del_cliente(codigo)
     # Cancelar un por_cobrar vencido no es actividad de la cuenta: solo cambia su estado.
     vencer_por_cobrar(mesa)
-    pedidos = _sin_anulados_viejos(_pedidos_del_navegador(request, mesa))
-    estado = 200 if _hay_pedidos_activos(pedidos) else DETENER_CONSULTA
+    pedidos, visita_cerrada = _pedidos_para_mostrar(request, mesa)
+    pedidos = _sin_anulados_viejos(pedidos)
+    estado = 200 if not visita_cerrada and _hay_pedidos_activos(pedidos) else DETENER_CONSULTA
     return render(
         request,
         "pedidos/mis_pedidos_estado.html",
@@ -423,7 +453,12 @@ def cambiar_servicio(request):
     if acciones[accion]:
         messages.success(request, f'{local.nombre}: pedidos por QR abiertos.')
     else:
-        messages.success(request, f'{local.nombre}: pedidos por QR cerrados. Lo ya pagado sigue en cocina.')
+        cerradas, abiertas = cerrar_cuentas_del_local(local)
+        messages.success(request, f'{local.nombre}: pedidos por QR cerrados. Lo ya pagado sigue en cocina. '
+                                  f'Mesas cerradas: {cerradas}.')
+        if abiertas:
+            detalle = '; '.join(f'Mesa {mesa.numero} ({motivo})' for mesa, motivo in abiertas)
+            messages.warning(request, f'Siguen abiertas: {detalle}')
     return redirect('pedidos:caja')
 
 

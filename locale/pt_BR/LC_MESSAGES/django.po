@@ -815,3 +815,6 @@ msgstr "Hoje · Prato do dia"
 
 msgid "Modo oscuro"
 msgstr "Modo escuro"
+
+msgid "Tu visita ya se cerró. Aquí puedes revisar tu comprobante durante unas horas."
+msgstr "Sua visita já foi encerrada. Aqui você pode rever seu comprovante por algumas horas."
