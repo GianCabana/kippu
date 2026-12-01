@@ -11,6 +11,8 @@
         origenes.set(detalle, origen);
         detalle.querySelector('.detalle__desplazable').scrollTop = 0;
         detalle.showModal();
+        // Un paso propio en el historial: el gesto "atrás" del teléfono cierra la ventana y no saca de la carta.
+        history.pushState({kippuDetalle: detalle.id}, '');
         document.body.classList.add('modal-abierto');
         requestAnimationFrame(() => requestAnimationFrame(() => { if (detalle.open) detalle.classList.add('visible'); }));
     };
@@ -52,11 +54,23 @@
         delete detalle.dataset.cerrando;
         detalle.classList.remove('visible', 'arrastrando');
         detalle.style.transform = '';
+        // Cerrada con la X, el velo, Esc, el arrastre o al agregar: se quita el paso que agregó abrir().
+        if (detalle.dataset.porAtras) delete detalle.dataset.porAtras;
+        else if (history.state?.kippuDetalle === detalle.id) history.back();
         // Si se cerró porque se agregó, el carrito ya está abierto encima: no se le quita el foco.
         if (document.querySelector('dialog[open]')) return;
         document.body.classList.remove('modal-abierto');
         origenes.get(detalle)?.focus({preventScroll: true});
     }, true);
+
+    window.addEventListener('popstate', () => {
+        const detalle = document.querySelector('dialog.detalle[open]');
+        if (!detalle) return;
+        detalle.dataset.porAtras = '1';
+        cerrar(detalle);
+    });
+    // Al recargar con la ventana abierta, el paso queda huérfano en el historial: se limpia.
+    if (history.state?.kippuDetalle) history.replaceState(null, '');
 
     let arrastre = null;
     document.addEventListener('pointerdown', event => {

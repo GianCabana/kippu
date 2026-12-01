@@ -418,7 +418,7 @@ class Command(BaseCommand):
         self.stdout.write(f"Locales en total: {Local.objects.count()}")
 
     def estado_local_principal(self):
-        # Decisión 12: la migración mesas/0002 lo crea siempre; sin datos no sirve y se oculta.
+        # mesas/0002 lo crea y carta/0010 lo borra si está vacío. Si aún existe: vacío se desactiva; con datos, solo se avisa.
         principal = Local.objects.filter(slug="kippu-principal").first()
         if principal is None:
             return "Kippu Principal: no existe."

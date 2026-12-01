@@ -28,7 +28,7 @@
         if (!form || !datos) return;
         if (form.elements.nombre && datos.nombre !== undefined) form.elements.nombre.value = datos.nombre;
         if (form.elements.confirma_mayoria_edad && datos.mayoria) form.elements.confirma_mayoria_edad.checked = true;
-        const propina = datos.propina && form.querySelector(`input[name="propina"][value="${datos.propina}"]`);
+        const propina = datos.propina && form.querySelector(`input[name="propina"][value="${CSS.escape(datos.propina)}"]`);
         // Después de que Alpine inicie el fragmento nuevo, para que x-model vea el cambio.
         if (propina) setTimeout(() => { propina.checked = true; propina.dispatchEvent(new Event('change', {bubbles: true})); });
     };
