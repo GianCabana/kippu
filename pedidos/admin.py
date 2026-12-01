@@ -1,5 +1,7 @@
 from django.contrib import admin
 
+from mesas.por_local import PorLocalAdmin
+
 from .models import DetallePedido, Pedido
 
 
@@ -25,7 +27,8 @@ class DetallePedidoInline(admin.TabularInline):
 
 
 @admin.register(Pedido)
-class PedidoAdmin(admin.ModelAdmin):
+class PedidoAdmin(PorLocalAdmin):
+    ruta_local = "mesa__local"
     list_display = (
         "id",
         "mesa",
@@ -35,10 +38,12 @@ class PedidoAdmin(admin.ModelAdmin):
         "total",
     )
 
-    list_filter = ("estado", "mesa", "creado")
+    list_filter = ("estado", ("mesa", admin.RelatedOnlyFieldListFilter), "creado")
     search_fields = ("=id",)
 
+    # El estado solo cambia por el flujo (pago, cocina, entregas, caja), que valida cada paso.
     readonly_fields = (
+        "estado",
         "mesa",
         "cuenta",
         "creado",

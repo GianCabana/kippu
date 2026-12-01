@@ -11,10 +11,12 @@ from django.urls import path, reverse
 from django.utils.html import format_html
 
 from .models import Local, Mesa, PerfilPersonal
+from .por_local import PorLocalAdmin
 
 
 @admin.register(Local)
-class LocalAdmin(admin.ModelAdmin):
+class LocalAdmin(PorLocalAdmin):
+    ruta_local = "pk"
     list_display = ("nombre", "slug", "activo", "recibe_pedidos", "cantidad_mesas")
     list_filter = ("activo", "recibe_pedidos")
     search_fields = ("nombre", "slug")
@@ -24,11 +26,17 @@ class LocalAdmin(admin.ModelAdmin):
     def cantidad_mesas(self, obj):
         return obj.mesas.count()
 
+    def has_add_permission(self, request):
+        return request.user.is_superuser
+
+    def has_delete_permission(self, request, obj=None):
+        return request.user.is_superuser
+
 
 @admin.register(Mesa)
-class MesaAdmin(admin.ModelAdmin):
+class MesaAdmin(PorLocalAdmin):
     list_display = ("numero", "local", "activa", "boton_qr")
-    list_filter = ("local", "activa")
+    list_filter = (("local", admin.RelatedOnlyFieldListFilter), "activa")
     search_fields = ("local__nombre", "numero")
     list_select_related = ("local",)
     readonly_fields = ("codigo", "boton_qr")
@@ -95,3 +103,19 @@ class UsuarioConLocalAdmin(UserAdmin):
     def local_del_personal(self, obj):
         perfil = getattr(obj, "perfil_personal", None)
         return perfil.local if perfil else "—"
+
+    # Crear o cambiar personal da acceso a un local: solo lo hace el superusuario.
+    def has_module_permission(self, request):
+        return request.user.is_superuser
+
+    def has_view_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+    def has_add_permission(self, request):
+        return request.user.is_superuser
+
+    def has_change_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+    def has_delete_permission(self, request, obj=None):
+        return request.user.is_superuser
