@@ -243,6 +243,33 @@ a {
   color: var(--tinta);
 }
 
+/* Menú del día con descuento: precio normal tachado, precio de hoy en ají e insignia. */
+.precio-original {
+  margin-right: 2px;
+  color: var(--texto-2);
+  font-family: var(--mono);
+  font-size: 0.86em;
+  font-weight: 400;
+  text-decoration-thickness: 1px;
+}
+.precio-rebajado {
+  color: var(--aji);
+  font-weight: 500;
+}
+.insignia-descuento {
+  display: inline-flex;
+  margin-left: 2px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--aji-suave);
+  color: var(--aji);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
 /* ---------- Botones ---------- */
 
 .boton {
