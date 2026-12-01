@@ -66,3 +66,26 @@ class LocalesTests(TestCase):
         self.local_a.save(update_fields=["activo"])
         url = reverse("carta:por_mesa", kwargs={"codigo": self.mesa_a.codigo})
         self.assertEqual(self.client.get(url).status_code, 404)
+
+
+class BorrarLocalPrincipalTests(TestCase):
+    """La migración carta/0010 borra el local de relleno "Kippu Principal" solo si nada depende de él."""
+
+    def borrar(self):
+        from importlib import import_module
+
+        from django.apps import apps
+
+        migracion = import_module("carta.migrations.0010_local_sin_valor_por_defecto")
+        migracion.borrar_local_principal_vacio(apps, None)
+
+    def test_lo_borra_si_esta_vacio(self):
+        Local.objects.create(nombre="Kippu Principal", slug="kippu-principal")
+        self.borrar()
+        self.assertFalse(Local.objects.filter(slug="kippu-principal").exists())
+
+    def test_lo_deja_si_tiene_una_mesa(self):
+        principal = Local.objects.create(nombre="Kippu Principal", slug="kippu-principal")
+        Mesa.objects.create(local=principal, numero=1)
+        self.borrar()
+        self.assertTrue(Local.objects.filter(slug="kippu-principal").exists())

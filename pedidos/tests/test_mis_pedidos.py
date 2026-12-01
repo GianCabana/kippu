@@ -3,16 +3,16 @@ from django.urls import reverse
 from django.utils import timezone
 
 from carta.models import Categoria, Producto
-from mesas.models import Mesa
+from mesas.models import Local, Mesa
 
 from ..models import Cuenta, DetallePedido, Pago, Pedido
 
 
 class MisPedidosBase(TestCase):
     def setUp(self):
-        self.mesa = Mesa.objects.create(numero=994, activa=True)
+        self.mesa = Mesa.objects.create(local=Local.objects.create(nombre='Local de prueba', slug='local-de-prueba'), numero=994, activa=True)
         self.cuenta = Cuenta.objects.create(mesa=self.mesa)
-        categoria = Categoria.objects.create(nombre='Ticket')
+        categoria = Categoria.objects.create(local=self.mesa.local, nombre='Ticket')
         self.producto = Producto.objects.create(nombre='Lomo saltado', categoria=categoria, precio=13900)
         self.url = reverse('pedidos:mis_pedidos', args=[self.mesa.codigo])
         self.url_estado = reverse('pedidos:mis_pedidos_estado', args=[self.mesa.codigo])
