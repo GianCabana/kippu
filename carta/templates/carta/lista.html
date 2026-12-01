@@ -36,7 +36,7 @@
         <div class="contenedor">
             <div class="carta-cabecera__barra">
                 <span class="logo logo--chico" aria-hidden="true">券</span>
-                <div class="carta-cabecera__acciones">{% include "fragmentos/selector_idioma.html" %}
+                <div class="carta-cabecera__acciones">{% include "fragmentos/selector_tema.html" %}{% include "fragmentos/selector_idioma.html" %}
                 {% if mesa %}
                     <a class="carta-enlace" href="{% url 'pedidos:mis_pedidos' codigo=mesa.codigo %}">
                         <svg class="icono" aria-hidden="true"><use href="#i-pedidos"/></svg> {% translate "Mis pedidos" %}

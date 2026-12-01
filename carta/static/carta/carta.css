@@ -50,7 +50,7 @@ p { margin-top: 0; }
 .limpiar { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 44px; height: 44px; border: none; background: transparent; color: var(--texto-2); }
 .categorias { display: flex; gap: 8px; overflow-x: auto; margin: 0 -2px 20px; padding: 2px 2px 8px; scrollbar-width: none; }
 .categoria-boton { flex: 0 0 auto; min-height: 44px; padding: 10px 16px; border: 1px solid var(--linea); border-radius: 999px; background: transparent; color: var(--texto-2); font-size: 13.5px; white-space: nowrap; }
-.categoria-boton[aria-pressed="true"] { border-color: var(--tinta); background: var(--tinta); color: var(--papel); font-weight: 500; }
+.categoria-boton[aria-pressed="true"] { border-color: var(--relleno); background: var(--relleno); color: var(--sobre-relleno); font-weight: 500; }
 
 /* ---------- Productos (filas sobre .producto de kippu.css) ---------- */
 
@@ -135,20 +135,20 @@ p { margin-top: 0; }
 /* ---------- Barra "Ver mi carrito" ---------- */
 
 .barra-carrito { position: fixed; z-index: 10; right: 0; bottom: 0; left: 0; padding: 14px 16px max(16px, env(safe-area-inset-bottom)); background: linear-gradient(0deg, var(--papel) 65%, transparent); pointer-events: none; }
-.abrir-carrito { display: flex; align-items: center; gap: 12px; width: min(100%, 688px); min-height: 56px; margin-inline: auto; padding: 12px 18px; border: 0; border-radius: var(--radio-tarjeta); background: var(--tinta); color: var(--papel); text-align: left; pointer-events: auto; }
+.abrir-carrito { display: flex; align-items: center; gap: 12px; width: min(100%, 688px); min-height: 56px; margin-inline: auto; padding: 12px 18px; border: 0; border-radius: var(--radio-tarjeta); background: var(--relleno); color: var(--sobre-relleno); text-align: left; pointer-events: auto; }
 .abrir-carrito:hover { background: var(--texto); }
 .abrir-carrito .icono { width: 18px; height: 18px; }
-.contador { display: grid; place-items: center; min-width: 26px; height: 26px; padding-inline: 5px; border-radius: 7px; background: var(--aji); font-family: var(--mono); font-size: 12.5px; }
+.contador { display: grid; place-items: center; min-width: 26px; height: 26px; padding-inline: 5px; border-radius: 7px; background: var(--aji-relleno); color: var(--sobre-aji); font-family: var(--mono); font-size: 12.5px; }
 .barra-texto { flex: 1; font-size: 15px; font-weight: 600; }
 .barra-total { font-family: var(--mono); font-size: 15px; white-space: nowrap; }
 
 /* ---------- Carrito: panel lateral en escritorio, hoja inferior en teléfono ---------- */
 
 dialog { color: var(--texto); }
-.carrito-modal { position: fixed; inset: 0 0 0 auto; width: min(480px, 100%); max-width: 100%; height: 100%; height: 100dvh; max-height: 100%; margin: 0; padding: 0; border: none; background: var(--papel); overflow: hidden; box-shadow: -15px 0 60px color-mix(in srgb, var(--tinta) 12%, transparent); transform: translateX(100%); opacity: 0; transition: transform .28s cubic-bezier(.22, .68, 0, 1), opacity .28s; }
+.carrito-modal { position: fixed; inset: 0 0 0 auto; width: min(480px, 100%); max-width: 100%; height: 100%; height: 100dvh; max-height: 100%; margin: 0; padding: 0; border: none; background: var(--papel); overflow: hidden; box-shadow: -15px 0 60px color-mix(in srgb, var(--sombra) 12%, transparent); transform: translateX(100%); opacity: 0; transition: transform .28s cubic-bezier(.22, .68, 0, 1), opacity .28s; }
 .carrito-modal.visible { transform: translateX(0); opacity: 1; }
 .carrito-modal::backdrop { background: transparent; transition: background .28s; }
-.carrito-modal.visible::backdrop { background: color-mix(in srgb, var(--tinta) 50%, transparent); }
+.carrito-modal.visible::backdrop { background: color-mix(in srgb, var(--sombra) 50%, transparent); }
 /* Un solo scroll en #carrito-datos (el div exterior), que HTMX no reemplaza: conserva la posición al sumar o quitar. */
 .carrito-modal > .carrito-panel { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
 .carrito-panel .carrito-panel { display: flex; flex-direction: column; min-height: 100%; }

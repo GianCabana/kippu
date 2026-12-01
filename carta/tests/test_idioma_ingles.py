@@ -39,7 +39,7 @@ class PaginasEnInglesTests(TestCase):
     def test_telefono_en_ingles_ve_la_carta_en_ingles(self):
         respuesta = self.carta(**INGLES)
 
-        self.assertContains(respuesta, '<html lang="en">')
+        self.assertContains(respuesta, '<html lang="en"')
         self.assertContains(respuesta, "Welcome to")
         self.assertContains(respuesta, "Table 4")
         self.assertContains(respuesta, "View my cart")
@@ -59,7 +59,7 @@ class PaginasEnInglesTests(TestCase):
         for cabeceras in (ESPANOL, {}):
             with self.subTest(cabeceras=cabeceras):
                 respuesta = self.carta(**cabeceras)
-                self.assertContains(respuesta, '<html lang="es-CL">')
+                self.assertContains(respuesta, '<html lang="es-CL"')
                 self.assertContains(respuesta, "Bienvenido a")
                 self.assertContains(respuesta, ">Lomo saltado</button>")
                 # El nombre en inglés solo va en data-busqueda (se busca en los dos idiomas), no a la vista.

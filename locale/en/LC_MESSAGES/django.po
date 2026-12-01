@@ -812,3 +812,6 @@ msgstr "Today"
 
 msgid "Hoy · Menú del día"
 msgstr "Today · Daily special"
+
+msgid "Modo oscuro"
+msgstr "Dark mode"
