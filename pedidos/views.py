@@ -112,7 +112,8 @@ def agregar_al_carrito(request, codigo, producto_id):
         messages.warning(request, str(exc))
         return _respuesta_carrito(request, mesa, carrito)
 
-    if carrito.agregar(producto, [opcion.pk for opcion in opciones]):
+    agregado = carrito.agregar(producto, [opcion.pk for opcion in opciones])
+    if agregado:
         renovar_carrito(request, mesa)
         messages.success(
             request,
@@ -133,7 +134,11 @@ def agregar_al_carrito(request, codigo, producto_id):
             % {"maximo": Carrito.MAXIMO_POR_PRODUCTO},
         )
 
-    return _respuesta_carrito(request, mesa, carrito)
+    respuesta = _respuesta_carrito(request, mesa, carrito)
+    if agregado:
+        # Señal propia para la página: cierra la ventana del producto solo si de verdad se agregó.
+        respuesta["HX-Trigger"] = "kippu-agregado"
+    return respuesta
 
 
 @require_POST

@@ -40,10 +40,10 @@
     document.addEventListener('htmx:afterRequest', event => {
         if (esCarrito(event)) emitir('kippu-fin');
     });
-    // El servidor responde 200 también cuando no agrega (opciones o límite): solo se cierra si confirmó.
+    // La ventana del producto se cierra solo si el servidor avisa que agregó (encabezado HX-Trigger).
     document.addEventListener('htmx:afterRequest', event => {
         const panel = event.detail.elt?.closest('dialog.detalle');
-        if (panel?.open && event.detail.successful && event.detail.xhr?.responseText.includes('mensaje--success')) panel.close();
+        if (panel?.open && event.detail.successful && event.detail.xhr?.getResponseHeader('HX-Trigger') === 'kippu-agregado') panel.close();
     });
     for (const nombre of ['htmx:responseError', 'htmx:sendError', 'htmx:timeout', 'htmx:swapError']) {
         document.addEventListener(nombre, event => {

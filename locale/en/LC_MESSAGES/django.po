@@ -818,3 +818,8 @@ msgstr "Dark mode"
 
 msgid "Tu visita ya se cerró. Aquí puedes revisar tu comprobante durante unas horas."
 msgstr "Your visit has ended. You can check your receipt here for a few hours."
+
+msgid ""
+"Esta mesa ya tiene varios pedidos esperando pago en caja. Pide al personal que "
+"los cobre antes de agregar otro."
+msgstr "This table already has several orders waiting to be paid at the register. Ask the staff to charge them before adding another."

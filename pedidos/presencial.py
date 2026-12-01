@@ -15,6 +15,8 @@ from .pagos import (ErrorPago, _bloquear_cuenta, clave_checkout, cliente_clave, 
 # Sin cobrar en este tiempo, el pedido se cancela solo (se revisa sin reloj aparte, como la 41).
 VENCE_POR_COBRAR = timedelta(minutes=30)
 METODOS_CAJA = (Pago.Metodo.EFECTIVO, Pago.Metodo.DEBITO, Pago.Metodo.CREDITO)
+# Tope por mesa: sin él, varios teléfonos podrían llenar Caja de pedidos que nadie viene a pagar.
+MAXIMO_POR_COBRAR_POR_MESA = 3
 
 
 class YaPorCobrar(ErrorPago):
@@ -43,9 +45,14 @@ def crear_por_cobrar(request, codigo):
             raise YaPorCobrar(gettext('Ya tienes un pedido por pagar en caja. Págalo o anúlalo antes de pedir otro.'))
         if intento_activo(request, mesa):
             raise ErrorPago(gettext('Tienes un pago con Webpay en curso. Resuélvelo antes de pagar en caja.'))
+        if Pedido.objects.filter(mesa=mesa, estado=Pedido.Estado.POR_COBRAR).count() >= MAXIMO_POR_COBRAR_POR_MESA:
+            raise ErrorPago(gettext('Esta mesa ya tiene varios pedidos esperando pago en caja. '
+                                    'Pide al personal que los cobre antes de agregar otro.'))
         carrito = Carrito(request, mesa)
         clave = clave_checkout(request, mesa, carrito.snapshot())
         pedido = Pedido.objects.filter(checkout_clave=clave).first()
+        if pedido and Pago.objects.filter(pedido=pedido).exists():
+            raise ErrorPago(gettext('Este pedido ya no admite pagos. Actualiza tu carrito.'))
         pedido, _, _, _, _ = preparar_pedido(request, mesa, carrito, clave, pedido)
         pedido.estado = Pedido.Estado.POR_COBRAR
         pedido.save(update_fields=['estado'])
