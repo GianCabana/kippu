@@ -112,3 +112,18 @@ def cerrar_si_inactiva(mesa, ahora=None):
         except ErrorPago:
             return None
     return cuenta if cerrada else None
+
+
+def cerrar_cuentas_del_local(local):
+    """Al cerrar el servicio: cierra las cuentas que ya se pueden cerrar y devuelve las que siguen abiertas."""
+    cerradas, abiertas = 0, []
+    cuentas = (Cuenta.objects.filter(mesa__local=local, estado=Cuenta.Estado.ABIERTA)
+               .select_related('mesa').order_by('mesa__numero'))
+    for cuenta in cuentas:
+        try:
+            _, cerrada = cerrar_cuenta(cuenta.pk)
+        except ErrorPago as exc:
+            abiertas.append((cuenta.mesa, str(exc)))
+        else:
+            cerradas += int(cerrada)
+    return cerradas, abiertas

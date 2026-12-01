@@ -12,6 +12,7 @@
 {% block clase_main %}tk-cuerpo{% endblock %}
 
 {% block contenido %}
+{% if visita_cerrada %}<p class="tk-subtitulo" role="status">{% translate "Tu visita ya se cerró. Aquí puedes revisar tu comprobante durante unas horas." %}</p>{% endif %}
 {% for pedido in pedidos %}
 {% if forloop.first %}
 <article class="tk" aria-labelledby="pedido-{{ pedido.pk }}">

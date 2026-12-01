@@ -815,3 +815,6 @@ msgstr "Today · Daily special"
 
 msgid "Modo oscuro"
 msgstr "Dark mode"
+
+msgid "Tu visita ya se cerró. Aquí puedes revisar tu comprobante durante unas horas."
+msgstr "Your visit has ended. You can check your receipt here for a few hours."
