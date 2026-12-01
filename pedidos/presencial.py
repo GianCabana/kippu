@@ -12,7 +12,7 @@ from .models import Pago, Pedido
 from .pagos import (ErrorPago, _bloquear_cuenta, clave_checkout, cliente_clave, detalle_pedido,
                     intento_activo, preparar_pedido, renovar_carrito)
 
-# Sin cobrar en este tiempo, el pedido se cancela solo (se revisa sin reloj aparte, como la 41).
+# Sin cobrar en este tiempo, el pedido se cancela solo (se revisa al pedir y al abrir Mis pedidos o Caja, sin tareas programadas).
 VENCE_POR_COBRAR = timedelta(minutes=30)
 METODOS_CAJA = (Pago.Metodo.EFECTIVO, Pago.Metodo.DEBITO, Pago.Metodo.CREDITO)
 # Tope por mesa: sin él, varios teléfonos podrían llenar Caja de pedidos que nadie viene a pagar.
