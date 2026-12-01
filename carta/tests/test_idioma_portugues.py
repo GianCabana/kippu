@@ -56,8 +56,8 @@ class PaginasEnPortuguesTests(TestCase):
 
         for codigo, sigla in (("es-cl", "ES"), ("en", "EN"), ("pt-br", "PT")):
             with self.subTest(idioma=codigo):
-                self.assertContains(respuesta, f'value="{codigo}" lang="{codigo}" aria-label=')
-                self.assertContains(respuesta, f">{sigla}</button>")
+                self.assertContains(respuesta, f'value="{codigo}" lang="{codigo}"')
+                self.assertContains(respuesta, f'<span class="selector-idioma__codigo" aria-hidden="true">{sigla}</span>')
 
     def test_elegir_portugues_en_el_selector(self):
         carta = reverse("carta:por_mesa", args=[self.mesa.codigo])

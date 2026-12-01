@@ -1,6 +1,16 @@
 {% load i18n idioma %}{% get_current_language as IDIOMA %}{% idiomas_del_selector as IDIOMAS %}
-<form class="selector-idioma" method="post" action="{% url 'set_language' %}" aria-label="{% translate "Idioma" %}">
-    {% csrf_token %}
-    <input type="hidden" name="next" value="{{ request.get_full_path }}">
-    {% for codigo, nombre in IDIOMAS %}<button class="selector-idioma__opcion" type="submit" name="language" value="{{ codigo }}" lang="{{ codigo }}" aria-label="{{ nombre }}" aria-pressed="{% if codigo == IDIOMA %}true{% else %}false{% endif %}">{{ codigo|slice:":2"|upper }}</button>{% endfor %}
-</form>
+<div class="selector-idioma" x-data="{ abierto: false }" @click.outside="abierto = false" @keydown.escape.window="if (abierto) { abierto = false; $refs.boton.focus() }">
+    <button class="selector-idioma__actual" type="button" x-ref="boton" @click="abierto = !abierto" aria-expanded="false" :aria-expanded="abierto.toString()" aria-controls="selector-idioma-panel">
+        {% for codigo, nombre in IDIOMAS %}{% if codigo == IDIOMA %}<span aria-hidden="true">{{ codigo|slice:":2"|upper }}</span><span class="sr-only">{% translate "Idioma" %}: {{ nombre }}</span>{% endif %}{% endfor %}
+        <svg class="selector-idioma__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <form class="selector-idioma__panel" id="selector-idioma-panel" method="post" action="{% url 'set_language' %}" aria-label="{% translate "Idioma" %}" x-show="abierto" x-cloak>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% for codigo, nombre in IDIOMAS %}<button class="selector-idioma__opcion" type="submit" name="language" value="{{ codigo }}" lang="{{ codigo }}"{% if codigo == IDIOMA %} aria-current="true"{% endif %}>
+            <span class="selector-idioma__nombre">{{ nombre }}</span>
+            <span class="selector-idioma__codigo" aria-hidden="true">{{ codigo|slice:":2"|upper }}</span>
+            <svg class="selector-idioma__check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+        </button>{% endfor %}
+    </form>
+</div>

@@ -23,10 +23,25 @@ class SelectorDeIdiomaTests(TestCase):
     def test_la_carta_ofrece_cada_idioma_y_marca_el_actual(self):
         respuesta = self.client.get(self.carta, **ESPANOL)
 
-        for codigo, _nombre in settings.LANGUAGES:
+        for codigo, nombre in settings.LANGUAGES:
             self.assertContains(respuesta, f'name="language" value="{codigo}"')
-        self.assertContains(respuesta, 'value="es-cl" lang="es-cl" aria-label="Español" aria-pressed="true"')
-        self.assertContains(respuesta, 'value="en" lang="en" aria-label="English" aria-pressed="false"')
+            self.assertContains(respuesta, f'<span class="selector-idioma__nombre">{nombre}</span>')
+        self.assertContains(respuesta, 'value="es-cl" lang="es-cl" aria-current="true"')
+        self.assertContains(respuesta, 'value="en" lang="en">')
+        self.assertContains(respuesta, 'aria-current="true"', count=1)
+
+    def test_a_la_vista_solo_el_idioma_actual_y_el_panel_cerrado(self):
+        respuesta = self.client.get(self.carta, **INGLES)
+        html = respuesta.content.decode()
+        boton = html.split('class="selector-idioma__actual"')[1].split("</button>")[0]
+
+        self.assertIn('<span aria-hidden="true">EN</span>', boton)
+        self.assertIn("Language: English", boton)
+        self.assertIn('aria-expanded="false"', boton)
+        self.assertIn('aria-controls="selector-idioma-panel"', boton)
+        self.assertContains(respuesta, 'id="selector-idioma-panel" method="post"')
+        panel = html.split('id="selector-idioma-panel"')[1].split("</form>")[0]
+        self.assertIn("x-cloak", panel)
 
     def test_mis_pedidos_tambien_tiene_el_selector(self):
         respuesta = self.client.get(reverse("pedidos:mis_pedidos", args=[self.mesa.codigo]))
