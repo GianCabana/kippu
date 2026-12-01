@@ -82,14 +82,17 @@
         {% if mesa %}
         {% regroup productos by categoria as grupos %}
         {% if destacados_hoy %}
-        <section class="destacados" aria-labelledby="destacados-titulo" x-show="!busqueda">
-            <div class="destacados__cabecera"><p class="etiqueta">{{ dia_hoy }}</p><h2 id="destacados-titulo">{% translate "Destacado de hoy" %}</h2></div>
+        <section class="destacados{% if destacados_hoy|length > 1 %} destacados--varios{% endif %}" aria-labelledby="destacados-titulo" x-show="!busqueda">
+            <h2 class="sr-only" id="destacados-titulo">{% translate "Destacado de hoy" %}</h2>
             <div class="destacados__lista">
                 {% for producto in destacados_hoy %}{% with precio=producto|precio_hoy descuento=producto|descuento_hoy %}
                 <button class="destacado" type="button" data-abrir-detalle="detalle-{{ producto.pk }}" aria-haspopup="dialog" aria-label="{% blocktranslate with nombre=producto|traducido:"nombre" %}Ver {{ nombre }}, destacado de hoy{% endblocktranslate %}">
-                    <span class="destacado__foto{% if not producto.imagen %} destacado__foto--vacia{% endif %}">{% if producto.imagen %}<img src="{{ producto.imagen.url }}" alt="" loading="lazy" decoding="async">{% endif %}</span>
-                    <span class="destacado__nombre">{{ producto|traducido:"nombre" }}</span>
-                    <span class="destacado__precio cifra">{% if descuento %}{% include "carta/fragmentos/precio_original.html" with original=producto.precio %} {% endif %}<span data-pesos="{{ precio|floatformat:'0u' }}">${{ precio|floatformat:"0g" }}</span>{% if descuento %} <span class="insignia-descuento">−{{ descuento }} %</span>{% endif %}</span>
+                    <span class="destacado__foto{% if not producto.imagen %} destacado__foto--vacia{% endif %}">{% if producto.imagen %}<img src="{{ producto.imagen.url }}" alt="" loading="lazy" decoding="async">{% endif %}{% if descuento %}<span class="insignia-descuento">−{{ descuento }} %</span>{% endif %}</span>
+                    <span class="destacado__texto">
+                        <span class="etiqueta destacado__etiqueta">{% translate "Hoy · Menú del día" %}</span>
+                        <span class="destacado__nombre">{{ producto|traducido:"nombre" }}</span>
+                        <span class="precio destacado__precio">{% if descuento %}{% include "carta/fragmentos/precio_original.html" with original=producto.precio %} {% endif %}<span{% if descuento %} class="precio-rebajado"{% endif %} data-pesos="{{ precio|floatformat:'0u' }}">${{ precio|floatformat:"0g" }}</span></span>
+                    </span>
                 </button>
                 {% endwith %}{% endfor %}
             </div>
@@ -119,10 +122,10 @@
                                 <span>{% translate "Sin foto" %}</span>
                             </div>
                             <div class="producto__info">
-                                <h3 class="producto__nombre"><button class="producto__abrir" type="button" data-abrir-detalle="detalle-{{ producto.pk }}" aria-haspopup="dialog" aria-label="{% blocktranslate %}Ver detalle de {{ nombre }}{% endblocktranslate %}">{{ nombre }}</button>{% if producto.requiere_mayoria_edad %} <span class="insignia-18" aria-label="{% translate "Producto para mayores de 18 años" %}">+18</span>{% endif %}</h3>
+                                <h3 class="producto__nombre"><button class="producto__abrir" type="button" data-abrir-detalle="detalle-{{ producto.pk }}" aria-haspopup="dialog" aria-label="{% blocktranslate %}Ver detalle de {{ nombre }}{% endblocktranslate %}">{{ nombre }}</button>{% if producto in destacados_hoy %} <span class="chip-hoy"><span aria-hidden="true">{% translate "Hoy" %}</span><span class="sr-only">{% translate "Destacado de hoy" %}</span></span>{% endif %}{% if producto.requiere_mayoria_edad %} <span class="insignia-18" aria-label="{% translate "Producto para mayores de 18 años" %}">+18</span>{% endif %}</h3>
                                 {% if descripcion %}<p class="producto__descripcion">{{ descripcion }}</p>{% endif %}
                                 {% if producto.requiere_mayoria_edad %}<p class="aviso-18">{% translate "Venta exclusiva para mayores de 18 años." %}</p>{% endif %}
-                                <p class="precio producto__precio">{% if descuento %}{% include "carta/fragmentos/precio_original.html" with original=producto.precio %} {% endif %}<span data-pesos="{{ precio|floatformat:'0u' }}" data-precio-base="{{ precio|floatformat:'0u' }}">${{ precio|floatformat:"0g" }}</span>{% if descuento %} <span class="insignia-descuento">−{{ descuento }} %</span>{% endif %}{% if recibe and grupos_producto %}<span class="producto__opciones-pista">{% translate "Con opciones" %}</span>{% endif %}</p>
+                                <p class="precio producto__precio">{% if descuento %}{% include "carta/fragmentos/precio_original.html" with original=producto.precio %} {% endif %}<span{% if descuento %} class="precio-rebajado"{% endif %} data-pesos="{{ precio|floatformat:'0u' }}" data-precio-base="{{ precio|floatformat:'0u' }}">${{ precio|floatformat:"0g" }}</span>{% if descuento %} <span class="insignia-descuento">−{{ descuento }} %</span>{% endif %}{% if recibe and grupos_producto %}<span class="producto__opciones-pista">{% translate "Con opciones" %}</span>{% endif %}</p>
                             </div>
                             {% if recibe %}
                                 {% if grupos_producto %}

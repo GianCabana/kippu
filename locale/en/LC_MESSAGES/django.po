@@ -806,3 +806,9 @@ msgstr "Regular price:"
 
 msgid "El precio de un producto cambió. Revisa tu carrito y vuelve a confirmar."
 msgstr "The price of a product changed. Check your cart and confirm again."
+
+msgid "Hoy"
+msgstr "Today"
+
+msgid "Hoy · Menú del día"
+msgstr "Today · Daily special"
