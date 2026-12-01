@@ -1157,30 +1157,93 @@ p.tk__nombre {
   }
 }
 
-/* Selector de idioma de las páginas del cliente. */
+/* Selector de idioma de las páginas del cliente: se ve el idioma actual y al tocarlo se despliega el panel. */
 .selector-idioma {
-  display: inline-flex;
+  position: relative;
   flex-shrink: 0;
-  padding: 2px;
+}
+.selector-idioma__actual {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px 0 16px;
   border: 1px solid var(--linea);
   border-radius: 999px;
-}
-.selector-idioma__opcion {
-  min-width: 40px;
-  min-height: 36px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--texto-2);
+  background: var(--tinta);
+  color: var(--papel);
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: .08em;
   cursor: pointer;
 }
-.selector-idioma__opcion:hover { color: var(--tinta); }
-.selector-idioma__opcion[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
-.selector-idioma__opcion:focus-visible { outline: 2px solid var(--aji); outline-offset: 2px; }
+.selector-idioma__actual:focus-visible { outline: 2px solid var(--aji); outline-offset: 2px; }
+.selector-idioma__flecha {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .15s ease;
+}
+.selector-idioma__actual[aria-expanded="true"] .selector-idioma__flecha { transform: rotate(180deg); }
+.selector-idioma__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  display: grid;
+  min-width: 184px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-tarjeta);
+  background: var(--papel);
+  box-shadow: 0 12px 32px -8px color-mix(in srgb, var(--tinta) 22%, transparent);
+  animation: selector-idioma-abrir .15s ease-out;
+}
+@keyframes selector-idioma-abrir {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+.selector-idioma__opcion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 10px 0 12px;
+  border: 0;
+  border-radius: var(--radio);
+  background: transparent;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.selector-idioma__opcion:hover { background: var(--superficie); }
+.selector-idioma__opcion:focus-visible { outline: 2px solid var(--aji); outline-offset: -2px; }
+.selector-idioma__opcion[aria-current="true"] { background: var(--aji-suave); }
+.selector-idioma__nombre { flex: 1; }
+.selector-idioma__codigo {
+  color: var(--texto-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+.selector-idioma__check {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--aji);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+}
+.selector-idioma__opcion[aria-current="true"] .selector-idioma__check { visibility: visible; }
 .carta-cabecera__acciones,
 .tk-barra__acciones {
   display: flex;
@@ -1190,7 +1253,4 @@ p.tk__nombre {
   gap: 8px 12px;
 }
 /* Sobre el fondo oscuro del comprobante. */
-.tk-pantalla .selector-idioma { border-color: rgba(251, 247, 240, 0.3); }
-.tk-pantalla .selector-idioma__opcion { color: rgba(251, 247, 240, 0.7); }
-.tk-pantalla .selector-idioma__opcion:hover { color: var(--papel); }
-.tk-pantalla .selector-idioma__opcion[aria-pressed="true"] { background: var(--papel); color: var(--tinta); }
+.tk-pantalla .selector-idioma__actual { border-color: var(--papel); background: var(--papel); color: var(--tinta); }
