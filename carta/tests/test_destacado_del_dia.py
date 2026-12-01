@@ -1,11 +1,13 @@
 """Fase 3: "Destacado de hoy" arriba de la carta, según el día de la semana en Chile."""
+import shutil
+import tempfile
 from datetime import date
 from io import StringIO
 from unittest.mock import patch
 
 from django.core.management import call_command
 from django.db import IntegrityError, transaction
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from carta.models import Categoria, DiaDestacado, Producto
@@ -72,6 +74,13 @@ class DestacadoDelDiaTests(TestCase):
 
 
 class SemillaDestacadosTests(TestCase):
+    def setUp(self):
+        media = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, media, ignore_errors=True)
+        ajuste = override_settings(MEDIA_ROOT=media)
+        ajuste.enable()
+        self.addCleanup(ajuste.disable)
+
     def cargar(self):
         call_command("cargar_casa_causa", stdout=StringIO())
 
