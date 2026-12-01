@@ -31,6 +31,15 @@ def _firma(intento_id):
     return signing.dumps({"intento": intento_id}, salt=SALT)
 
 
+def _url_retorno():
+    """A dónde vuelve el cliente desde Webpay: sale de la configuración, nunca del Host que manda el navegador."""
+    url = settings.PUBLIC_BASE_URL + reverse("pedidos:webpay_retorno")
+    partes = urlsplit(url)
+    if partes.scheme not in ("http", "https") or not partes.hostname or partes.username or partes.password:
+        return None
+    return url
+
+
 def _url_resultado(intento_id):
     return reverse("pedidos:webpay_resultado", args=[intento_id]) + "?" + urlencode({"firma": _firma(intento_id)})
 
@@ -79,9 +88,8 @@ def iniciar_cliente(request, codigo):
     if request.method == "GET":
         # Volver atrás desde Webpay pide esta página con GET: solo un POST con CSRF inicia un pago.
         return redirect('carta:por_mesa', codigo=mesa.codigo)
-    return_url = getattr(settings, 'WEBPAY_RETURN_URL', '') or request.build_absolute_uri(reverse('pedidos:webpay_retorno'))
-    parsed = urlsplit(return_url)
-    if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password:
+    return_url = _url_retorno()
+    if return_url is None:
         return HttpResponseBadRequest('Configura una URL de retorno válida.')
     # Se recuerda antes de validar el pago, para no perderlo si falta algo (+18, propina).
     recordar_nombre(request)
@@ -181,9 +189,8 @@ def verificar(request, intento_id):
 def reintentar(request, intento_id):
     _autorizar_resultado(request, intento_id)
     get_object_or_404(IntentoWebpay, pk=intento_id)
-    return_url = getattr(settings, 'WEBPAY_RETURN_URL', '') or request.build_absolute_uri(reverse('pedidos:webpay_retorno'))
-    parsed = urlsplit(return_url)
-    if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password:
+    return_url = _url_retorno()
+    if return_url is None:
         return HttpResponseBadRequest('Configura una URL de retorno válida.')
     try:
         intento, nuevo = reintentar_pago(intento_id, request.user, return_url)

@@ -818,3 +818,8 @@ msgstr "Modo escuro"
 
 msgid "Tu visita ya se cerró. Aquí puedes revisar tu comprobante durante unas horas."
 msgstr "Sua visita já foi encerrada. Aqui você pode rever seu comprovante por algumas horas."
+
+msgid ""
+"Esta mesa ya tiene varios pedidos esperando pago en caja. Pide al personal que "
+"los cobre antes de agregar otro."
+msgstr "Esta mesa já tem vários pedidos aguardando pagamento no caixa. Peça à equipe que os cobre antes de adicionar outro."

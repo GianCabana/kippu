@@ -78,3 +78,7 @@ class PedidoAdmin(PorLocalAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+    # Solo se mira: el pedido cambia por el flujo (pago, cocina, entregas, caja), nunca a mano.
+    def has_change_permission(self, request, obj=None):
+        return False
